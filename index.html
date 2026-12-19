@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GROSS Andijon OSAGO | 25% Bonus</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --primary: #0f62fe;
+    --primary-dark: #0043ce;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #161616;
+    --muted: #525252;
+    --border: #e0e0e0;
+    --green: #198038;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); }
+  .header {
+    background: linear-gradient(135deg, #002d9c, #0f62fe);
+    color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(15, 98, 254, 0.2);
+  }
+  .header h1 { margin: 0 0 4px; font-size: 18px; }
+  .header p { margin: 0; font-size: 13px; opacity: 0.9; }
+  .badge {
+    display: inline-block; background: #ffdd00; color: #000;
+    font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 20px; margin-top: 8px;
+  }
+  .card {
+    background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .step-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--primary-dark); }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  input, select {
+    width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+    font-size: 15px; margin-bottom: 10px; outline: none; background: #fff;
+  }
+  input:focus, select:focus { border-color: var(--primary); }
+  .plate-box {
+    display: flex; align-items: center; border: 2px solid #222; border-radius: 10px;
+    overflow: hidden; margin-bottom: 10px; background: #fff;
+  }
+  .plate-uz {
+    background: #0055a5; color: #fff; padding: 10px 8px; font-weight: 700; font-size: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .plate-input {
+    border: none !important; margin: 0 !important; font-size: 18px; font-weight: 800;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .radio-btn {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; text-align: center;
+    cursor: pointer; font-size: 13px; font-weight: 600; background: #fff;
+  }
+  .radio-btn.active { border-color: var(--primary); background: #edf5ff; color: var(--primary-dark); }
+  .summary {
+    background: #edf5ff; border: 1px dashed var(--primary); border-radius: 12px; padding: 12px;
+    margin-bottom: 14px;
+  }
+  .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+  .row.total { font-weight: 800; font-size: 16px; border-top: 1px solid #c9deff; padding-top: 8px; margin-top: 6px; }
+  .bonus-text { color: var(--green); font-weight: 700; }
+  .btn-submit {
+    width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none;
+    border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(15, 98, 254, 0.3);
+  }
+  .btn-submit:active { transform: scale(0.99); }
+  .contact { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>GROSS Andijon Sug'urta Markazi</h1>
+  <p>Rasmiy onlayn E-OSAGO polisini 2 daqiqada rasmiylashtiring</p>
+  <span class="badge">🎁 25% KESHBEK / BONUS KARTANGIZGA</span>
+</div>
+
+<div class="card">
+  <div class="step-title">1. Avtomobil ma'lumotlari</div>
+  <label>Davlat raqami</label>
+  <div class="plate-box">
+    <div class="plate-uz">UZ</div>
+    <input type="text" id="plate" class="plate-input" placeholder="60 A 777 AA" maxlength="12">
+  </div>
+
+  <label>Texnik pasport seriyasi va raqami</label>
+  <input type="text" id="tech" placeholder="AAF 1234567" style="text-transform:uppercase;">
+
+  <label>Transport turi</label>
+  <select id="vehicle" onchange="calcPrice()">
+    <option value="car">Yengil avtomobil</option>
+    <option value="truck">Yuk avtomobili</option>
+    <option value="bus">Avtobus / Mikroavtobus</option>
+    <option value="moto">Mototsikl / Skuter</option>
+  </select>
+
+  <label>Ro'yxatdan o'tgan hudud</label>
+  <select id="region" onchange="calcPrice()">
+    <option value="other">Andijon va boshqa viloyatlar</option>
+    <option value="tashkent">Toshkent shahri va Toshkent viloyati</option>
+  </select>
+</div>
+
+<div class="card">
+  <div class="step-title">2. Sug'urta turi va egasi</div>
+  <label>Haydovchilar soni</label>
+  <div class="radio-group">
+    <div class="radio-btn active" id="btn-limited" onclick="setDriverType('limited')">Cheklangan (5 nafargacha)</div>
+    <div class="radio-btn" id="btn-unlimited" onclick="setDriverType('unlimited')">Cheklanmagan (VIP)</div>
+  </div>
+
+  <label>Sug'urta muddati</label>
+  <select id="period" onchange="calcPrice()">
+    <option value="12">1 yil (12 oy)</option>
+    <option value="6">6 oy</option>
+  </select>
+
+  <label>Pasport / ID-karta seriya va raqami</label>
+  <input type="text" id="passport" placeholder="AD 1234567" style="text-transform:uppercase;">
+
+  <label>Telefon raqamingiz</label>
+  <input type="tel" id="phone" placeholder="+998 90 123 45 67">
+</div>
+
+<div class="summary">
+  <div class="row"><span>Polis rasmiy narxi:</span><span id="price-val">160 000 so'm</span></div>
+  <div class="row"><span>Sizga qaytadigan 25% Bonus:</span><span class="bonus-text" id="bonus-val">+40 000 so'm</span></div>
+  <div class="row total"><span>To'lov summasi:</span><span id="total-val">160 000 so'm</span></div>
+</div>
+
+<button class="btn-submit" onclick="sendOrder()">✅ Arizani yuborish va Polis olish</button>
+
+<div class="contact">
+  GROSS Andijon filiali: +998 93 250 37 39 | +998 93 786 74 74
+</div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+
+  let driverType = 'limited';
+
+  function setDriverType(type) {
+    driverType = type;
+    document.getElementById('btn-limited').classList.toggle('active', type === 'limited');
+    document.getElementById('btn-unlimited').classList.toggle('active', type === 'unlimited');
+    calcPrice();
+  }
+
+  function fmt(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+  }
+
+  function calcPrice() {
+    const vehicle = document.getElementById('vehicle').value;
+    const region = document.getElementById('region').value;
+    const period = document.getElementById('period').value;
+
+    const basePrices = {
+      car: region === 'tashkent' ? 192000 : 160000,
+      truck: region === 'tashkent' ? 288000 : 240000,
+      bus: region === 'tashkent' ? 384000 : 320000,
+      moto: region === 'tashkent' ? 96000 : 80000
+    };
+
+    let price = basePrices[vehicle];
+    if (driverType === 'unlimited') price *= 2;
+    if (period === '6') price *= 0.7;
+
+    const bonus = price * 0.25;
+    document.getElementById('price-val').innerText = fmt(price);
+    document.getElementById('bonus-val').innerText = "+" + fmt(bonus);
+    document.getElementById('total-val').innerText = fmt(price);
+    return { price: Math.round(price), bonus: Math.round(bonus) };
+  }
+
+  function sendOrder() {
+    const plate = document.getElementById('plate').value.trim().toUpperCase();
+    const tech = document.getElementById('tech').value.trim().toUpperCase();
+    const passport = document.getElementById('passport').value.trim().toUpperCase();
+    const phone = document.getElementById('phone').value.trim();
+
+    if (!plate || !tech || !phone) {
+      alert("Iltimos, davlat raqami, texnik pasport va telefon raqamingizni kiriting!");
+      return;
+    }
+
+    const calc = calcPrice();
+    const payload = {
+      source: "miniapp",
+      plate: plate,
+      tech: tech,
+      vehicle: document.getElementById('vehicle').options[document.getElementById('vehicle').selectedIndex].text,
+      region: document.getElementById('region').options[document.getElementById('region').selectedIndex].text,
+      driver_type: driverType === 'limited' ? "Cheklangan (5 nafargacha)" : "Cheklanmagan (VIP)",
+      period: document.getElementById('period').value + " oy",
+      passport: passport || "Kiritilmadi",
+      phone: phone,
+      price: calc.price,
+      bonus: calc.bonus
+    };
+
+    tg.sendData(JSON.stringify(payload));
+  }
+
+  calcPrice();
+</script>
+</body>
+</html>

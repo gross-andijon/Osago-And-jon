@@ -3,293 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>GROSS Andijon OSAGO 24/7</title>
+<title>GROSS Andijon — Onlayn OSAGO</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  :root {
-    --primary: #1a56db;
-    --primary-dark: #1e40af;
-    --bg: #f3f4f6;
-    --card: #ffffff;
-    --text: #111827;
-    --muted: #6b7280;
-    --border: #d1d5db;
-    --accent: #059669;
-  }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); padding-bottom: 40px; }
-  .header {
-    background: linear-gradient(135deg, #1e3a8a, #2563eb);
-    color: #fff; padding: 16px; border-radius: 16px; margin-bottom: 14px;
-    box-shadow: 0 4px 12px rgba(37,99,235,0.2);
-  }
-  .header h1 { margin: 0; font-size: 18px; font-weight: 700; }
-  .header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
-  .badge {
-    display: inline-block; background: #10b981; color: #fff; font-weight: 700;
-    font-size: 11px; padding: 3px 8px; border-radius: 20px; margin-top: 8px;
-  }
-  .card {
-    background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  }
-  .section-title { font-size: 14px; font-weight: 700; color: var(--primary-dark); margin: 0 0 10px; }
-  label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 4px; margin-top: 8px; }
-  input, select {
-    width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px;
-    font-size: 14px; background: #fff; color: var(--text); outline: none; text-transform: uppercase;
-  }
-  input[type="tel"], input[type="date"], select { text-transform: none; }
-  input:focus, select:focus { border-color: var(--primary); }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; padding: 14px; background: #f2f4f8; color: #1c1e21; }
+  .header { background: linear-gradient(135deg, #0b5ed7, #084298); color: #fff; padding: 16px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(11,94,215,0.2); }
+  .header h2 { margin: 0 0 4px; font-size: 18px; }
+  .header p { margin: 0; font-size: 13px; opacity: 0.9; }
+  .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  .card h3 { margin: 0 0 10px; font-size: 15px; color: #0b5ed7; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 4px; margin-top: 8px; }
+  input, select { width: 100%; padding: 11px; border: 1.5px solid #dce1e7; border-radius: 10px; font-size: 15px; outline: none; transition: 0.2s; }
+  input:focus, select:focus { border-color: #0b5ed7; }
   .row { display: flex; gap: 8px; }
   .row > div { flex: 1; }
-  .pill-group { display: flex; gap: 6px; margin-top: 4px; }
-  .pill {
-    flex: 1; text-align: center; padding: 10px 6px; border: 1.5px solid var(--border);
-    border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; background: #fff;
-  }
-  .pill.active { border-color: var(--primary); background: #eff6ff; color: var(--primary-dark); }
-  .driver-box {
-    background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-top: 10px;
-  }
-  .driver-box h4 { margin: 0 0 6px; font-size: 13px; color: #1f2937; }
-  .price-box {
-    background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 14px; margin-bottom: 14px;
-  }
-  .price-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
-  .price-total { font-size: 17px; font-weight: 800; color: #065f46; border-top: 1px dashed #6ee7b7; padding-top: 8px; margin-top: 6px; }
-  .btn {
-    width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none;
-    border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 4px 10px rgba(26,86,219,0.25);
-  }
-  .btn:active { transform: scale(0.99); }
-  .contacts { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .driver-box { background: #f8f9fa; border: 1px solid #e2e6ea; border-radius: 10px; padding: 10px; margin-top: 10px; }
+  .driver-box b { font-size: 13px; color: #333; }
+  .price-box { background: #e7f1ff; border: 1.5px solid #0b5ed7; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .price-row { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; }
+  .bonus-row { display: flex; justify-content: space-between; font-size: 15px; color: #198754; font-weight: 700; }
+  .btn { width: 100%; padding: 15px; background: #198754; color: #fff; border: none; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(25,135,84,0.3); }
+  .btn:disabled { background: #8bb9a3; }
+  #msg { margin-top: 10px; text-align: center; font-weight: 600; font-size: 14px; }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <h1>GROSS Andijon Sug'urta Markazi</h1>
-  <p>Rasmiy E-Polis (OSAGO) 24/7 onlayn rasmiylashtirish</p>
-  <span class="badge">🎁 25% KESHBEK BONUS</span>
+  <h2>🛡 GROSS Andijon Sug'urta Markazi</h2>
+  <p>2 daqiqada onlayn OSAGO + 25% BONUS</p>
 </div>
 
 <div class="card">
-  <div class="section-title">1. Avtomobil ma'lumotlari</div>
-  <label>Hudud (Ro'yxatdan o'tgan joy)</label>
-  <select id="region" onchange="calcPrice()">
-    <option value="viloyat" selected>Andijon va boshqa viloyatlar</option>
-    <option value="toshkent">Toshkent shahri va Toshkent viloyati</option>
-  </select>
-
-  <label>Transport turi</label>
-  <select id="carType" onchange="calcPrice()">
-    <option value="yengil" selected>Yengil avtomobil</option>
-    <option value="yuk">Yuk avtomobili</option>
-    <option value="avtobus">Avtobus / Mikroavtobus</option>
-    <option value="moto">Mototsikl / Skuter</option>
-  </select>
-
+  <h3>1. Avtomobil ma'lumotlari</h3>
   <div class="row">
     <div>
       <label>Davlat raqami *</label>
-      <input type="text" id="plate" placeholder="60A123AA" maxlength="10">
+      <input type="text" id="plate" placeholder="60A123AA" style="text-transform:uppercase">
     </div>
     <div>
       <label>Tex.pasport seriya/raqam *</label>
-      <input type="text" id="tech" placeholder="AAF1234567" maxlength="12">
+      <input type="text" id="tech" placeholder="AAF1234567" style="text-transform:uppercase">
     </div>
   </div>
+  <label>Hudud</label>
+  <select id="region" onchange="calcPrice()">
+    <option value="viloyat">Andijon va boshqa viloyatlar</option>
+    <option value="toshkent">Toshkent shahri va Toshkent viloyati</option>
+  </select>
 </div>
 
 <div class="card">
-  <div class="section-title">2. Avtomobil egasi ma'lumotlari</div>
+  <h3>2. Avtomobil egasining pasporti</h3>
   <div class="row">
     <div>
-      <label>Egasining pasport seriya/raqam *</label>
-      <input type="text" id="ownerPass" placeholder="AD1234567" maxlength="10">
+      <label>Pasport seriya va raqami *</label>
+      <input type="text" id="owner_pass" placeholder="AD1234567" style="text-transform:uppercase">
     </div>
     <div>
-      <label>Egasining tug'ilgan sanasi *</label>
-      <input type="date" id="ownerBirth">
+      <label>Tug'ilgan sanasi *</label>
+      <input type="text" id="owner_dob" placeholder="01.01.1990">
     </div>
   </div>
 </div>
 
 <div class="card">
-  <div class="section-title">3. Sug'urta muddati va haydovchilar soni</div>
-  <label>Sug'urta muddati *</label>
-  <div class="pill-group" id="periodGroup">
-    <div class="pill" data-val="20kun" onclick="selectPeriod(this)">20 kun</div>
-    <div class="pill" data-val="6oy" onclick="selectPeriod(this)">6 oy</div>
-    <div class="pill active" data-val="1yil" onclick="selectPeriod(this)">1 yil</div>
+  <h3>3. Muddat va haydovchilar soni</h3>
+  <div class="row">
+    <div>
+      <label>Sug'urta muddati</label>
+      <select id="period" onchange="calcPrice()">
+        <option value="1y">1 yil</option>
+        <option value="6m">6 oy</option>
+        <option value="20d">20 kun</option>
+      </select>
+    </div>
+    <div>
+      <label>Haydovchilar soni</label>
+      <select id="tariff" onchange="renderDrivers(); calcPrice();">
+        <option value="vip">Cheklanmagan (VIP)</option>
+        <option value="1">Cheklangan (1 kishi)</option>
+        <option value="2">Cheklangan (2 kishi)</option>
+        <option value="3">Cheklangan (3 kishi)</option>
+        <option value="4">Cheklangan (4 kishi)</option>
+        <option value="5">Cheklangan (5 kishi)</option>
+      </select>
+    </div>
   </div>
-
-  <label style="margin-top:12px;">Haydovchilar soni *</label>
-  <select id="driverCount" onchange="renderDrivers(); calcPrice();">
-    <option value="vip" selected>Cheklanmagan (VIP — barcha haydovchilar)</option>
-    <option value="1">Cheklangan — 1 nafar haydovchi</option>
-    <option value="2">Cheklangan — 2 nafar haydovchi</option>
-    <option value="3">Cheklangan — 3 nafar haydovchi</option>
-    <option value="4">Cheklangan — 4 nafar haydovchi</option>
-    <option value="5">Cheklangan — 5 nafar haydovchi</option>
-  </select>
-
-  <div id="driversContainer"></div>
+  <div id="drivers_container"></div>
 </div>
 
 <div class="card">
-  <div class="section-title">4. Aloqa uchun telefon raqam</div>
+  <h3>4. Aloqa uchun telefon</h3>
   <label>Telefon raqamingiz *</label>
-  <input type="tel" id="phone" placeholder="+998 90 123 45 67" value="+998 ">
+  <input type="tel" id="phone" value="+998 ">
 </div>
 
 <div class="price-box">
   <div class="price-row">
-    <span>Rasmiy polis narxi:</span>
-    <strong id="basePriceText">320 000 so'm</strong>
+    <span>Polis narxi:</span>
+    <b id="price_txt">160 000 so'm</b>
   </div>
-  <div class="price-row" style="color:#059669;">
-    <span>🎁 Sizga qaytadigan 25% Bonus:</span>
-    <strong id="bonusText">80 000 so'm</strong>
-  </div>
-  <div class="price-row price-total">
-    <span>To'lov summasi:</span>
-    <span id="totalPriceText">320 000 so'm</span>
+  <div class="bonus-row">
+    <span>🎁 Sizga 25% BONUS:</span>
+    <span id="bonus_txt">40 000 so'm</span>
   </div>
 </div>
 
-<button class="btn" onclick="submitOrder()">✅ ARIZA YUBORISH</button>
-
-<div class="contacts">
-  GROSS Andijon: +998 93 250 37 39 | +998 93 786 74 74
-</div>
+<button class="btn" id="submitBtn" onclick="sendOrder()">✅ ARIZA YUBORISH</button>
+<div id="msg"></div>
 
 <script>
-  const tg = window.Telegram.WebApp;
-  tg.expand();
+const BOT_TOKEN = "9200987927:AAHqKp8h_uTChL_ynVF3fOuW6XOYrRc1o5A";
+const ADMIN_ID = "922671687";
+const tg = window.Telegram ? window.Telegram.WebApp : null;
+if (tg) { tg.expand(); }
 
-  let selectedPeriod = "1yil";
-
-  // 2026-yil rasmiy bazaviy stavkalar (1 yil uchun)
-  const baseRates = {
-    viloyat: { yengil: 160000, yuk: 280000, avtobus: 320000, moto: 64000 },
-    toshkent: { yengil: 224000, yuk: 392000, avtobus: 448000, moto: 89600 }
-  };
-
-  // Muddat koeffitsientlari: 20 kun = 20%, 6 oy = 70%, 1 yil = 100%
-  const periodMult = { "20kun": 0.2, "6oy": 0.7, "1yil": 1.0 };
-
-  function selectPeriod(el) {
-    document.querySelectorAll("#periodGroup .pill").forEach(p => p.classList.remove("active"));
-    el.classList.add("active");
-    selectedPeriod = el.getAttribute("data-val");
-    calcPrice();
-  }
-
-  function formatSum(num) {
-    return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
-  }
-
-  function calcPrice() {
-    const reg = document.getElementById("region").value;
-    const car = document.getElementById("carType").value;
-    const drv = document.getElementById("driverCount").value;
-
-    let price = baseRates[reg][car];
-    if (drv === "vip") price = price * 2;
-    price = price * periodMult[selectedPeriod];
-
-    const bonus = price * 0.25;
-    document.getElementById("basePriceText").innerText = formatSum(price);
-    document.getElementById("totalPriceText").innerText = formatSum(price);
-    document.getElementById("bonusText").innerText = formatSum(bonus);
-    return { price: Math.round(price), bonus: Math.round(bonus) };
-  }
-
-  function renderDrivers() {
-    const val = document.getElementById("driverCount").value;
-    const cont = document.getElementById("driversContainer");
-    cont.innerHTML = "";
-    if (val === "vip") return;
-
-    const count = parseInt(val);
-    for (let i = 1; i <= count; i++) {
-      cont.innerHTML += `
-        <div class="driver-box">
-          <h4>👤 ${i}-haydovchi ma'lumotlari</h4>
-          <div class="row">
-            <div>
-              <label>Pasport seriya/raqam *</label>
-              <input type="text" id="drvPass_${i}" placeholder="AD1234567" maxlength="10">
-            </div>
-            <div>
-              <label>Tug'ilgan sana *</label>
-              <input type="date" id="drvBirth_${i}">
-            </div>
+function renderDrivers() {
+  const val = document.getElementById("tariff").value;
+  const box = document.getElementById("drivers_container");
+  box.innerHTML = "";
+  if (val === "vip") return;
+  const count = parseInt(val);
+  for (let i = 1; i <= count; i++) {
+    box.innerHTML += `
+      <div class="driver-box">
+        <b>${i}-haydovchi ma'lumotlari:</b>
+        <div class="row">
+          <div>
+            <label>Pasport seriya/raqam *</label>
+            <input type="text" id="d_pass_${i}" placeholder="AD1234567" style="text-transform:uppercase">
           </div>
-          <label>Qarindoshlik darajasi</label>
-          <select id="drvRel_${i}">
-            <option value="O'zi">Avtomobil egasining o'zi</option>
-            <option value="Turmush o'rtog'i">Turmush o'rtog'i</option>
-            <option value="Farzandi / Ota-onasi">Farzandi / Ota-onasi</option>
-            <option value="Aka-uka / Opa-singil">Aka-uka / Opa-singil</option>
-            <option value="Boshqa shaxs">Boshqa shaxs (ishonchnoma)</option>
-          </select>
+          <div>
+            <label>Tug'ilgan sana *</label>
+            <input type="text" id="d_dob_${i}" placeholder="15.05.1995">
+          </div>
         </div>
-      `;
-    }
+        <label>Qarindoshlik darajasi</label>
+        <select id="d_rel_${i}">
+          <option value="O'zi">O'zi</option>
+          <option value="Turmush o'rtog'i">Turmush o'rtog'i</option>
+          <option value="Ota-onasi">Ota-onasi</option>
+          <option value="Farzandi">Farzandi</option>
+          <option value="Aka-uka / Opa-singil">Aka-uka / Opa-singil</option>
+        </select>
+      </div>
+    `;
+  }
+}
+
+function calcPrice() {
+  const reg = document.getElementById("region").value;
+  const per = document.getElementById("period").value;
+  const tar = document.getElementById("tariff").value;
+  let base = (reg === "toshkent") ? 192000 : 160000;
+  if (tar === "vip") base = base * 2;
+  let mult = 1;
+  if (per === "6m") mult = 0.7;
+  if (per === "20d") mult = 0.2;
+  const price = Math.round((base * mult) / 1000) * 1000;
+  const bonus = Math.round(price * 0.25);
+  document.getElementById("price_txt").innerText = price.toLocaleString("ru-RU") + " so'm";
+  document.getElementById("bonus_txt").innerText = bonus.toLocaleString("ru-RU") + " so'm";
+  return { price, bonus };
+}
+
+async function sendOrder() {
+  const plate = document.getElementById("plate").value.trim().toUpperCase();
+  const tech = document.getElementById("tech").value.trim().toUpperCase();
+  const owner_pass = document.getElementById("owner_pass").value.trim().toUpperCase();
+  const owner_dob = document.getElementById("owner_dob").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const perEl = document.getElementById("period");
+  const tarEl = document.getElementById("tariff");
+  const regEl = document.getElementById("region");
+
+  if (!plate || !tech || !owner_pass || !owner_dob || phone.length < 9) {
+    alert("Iltimos, barcha majburiy (*) maydonlarni to'ldiring!");
+    return;
   }
 
-  function submitOrder() {
-    const plate = document.getElementById("plate").value.trim().toUpperCase();
-    const tech = document.getElementById("tech").value.trim().toUpperCase();
-    const ownerPass = document.getElementById("ownerPass").value.trim().toUpperCase();
-    const ownerBirth = document.getElementById("ownerBirth").value;
-    const phone = document.getElementById("phone").value.trim();
-    const drvVal = document.getElementById("driverCount").value;
-
-    if (!plate || !tech || !ownerPass || !ownerBirth || phone.length < 9) {
-      alert("Iltimos, avtomobil raqami, tex.pasport, egasining pasporti, tug'ilgan sanasi va telefon raqamini to'liq kiriting!");
-      return;
-    }
-
-    let drivers = [];
-    if (drvVal !== "vip") {
-      const count = parseInt(drvVal);
-      for (let i = 1; i <= count; i++) {
-        const dp = document.getElementById(`drvPass_${i}`).value.trim().toUpperCase();
-        const db = document.getElementById(`drvBirth_${i}`).value;
-        const dr = document.getElementById(`drvRel_${i}`).value;
-        if (!dp || !db) {
-          alert(`Iltimos, ${i}-haydovchining pasporti va tug'ilgan sanasini to'liq kiriting!`);
-          return;
-        }
-        drivers.push({ num: i, pass: dp, birth: db, rel: dr });
+  let driversText = "Cheklanmagan (VIP)";
+  if (tarEl.value !== "vip") {
+    const count = parseInt(tarEl.value);
+    let list = [];
+    for (let i = 1; i <= count; i++) {
+      const dp = document.getElementById(`d_pass_${i}`).value.trim().toUpperCase();
+      const dd = document.getElementById(`d_dob_${i}`).value.trim();
+      const dr = document.getElementById(`d_rel_${i}`).value;
+      if (!dp || !dd) {
+        alert(`${i}-haydovchi pasporti va tug'ilgan sanasini kiriting!`);
+        return;
       }
+      list.push(`${i}) ${dp} (${dd}) — ${dr}`);
     }
-
-    const calc = calcPrice();
-    const payload = {
-      region: document.getElementById("region").value,
-      carType: document.getElementById("carType").value,
-      plate: plate,
-      tech: tech,
-      ownerPass: ownerPass,
-      ownerBirth: ownerBirth,
-      period: selectedPeriod,
-      driverMode: drvVal === "vip" ? "Cheklanmagan (VIP)" : `Cheklangan (${drvVal} nafar)`,
-      drivers: drivers,
-      phone: phone,
-      price: calc.price,
-      bonus: calc.bonus
-    };
-
-    tg.sendData(JSON.stringify(payload));
+    driversText = list.join("
+");
   }
 
-  calcPrice();
+  const { price, bonus } = calcPrice();
+  const btn = document.getElementById("submitBtn");
+  const msg = document.getElementById("msg");
+  btn.disabled = true;
+  btn.innerText = "⏳ Yuborilmoqda...";
+
+  const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+  const userName = user ? `${user.first_name || ""} ${user.last_name || ""} (@${user.username || "yoq"})` : "Mini App mijozi";
+  const userId = user ? user.id : "";
+
+  const adminText =
+    `🆕 <b>YANGI ONLAYN ARIZA (MINI APP)</b>
+
+` +
+    `👤 <b>Mijoz:</b> ${userName} (ID: <code>${userId}</code>)
+` +
+    `📍 <b>Hudud:</b> ${regEl.options[regEl.selectedIndex].text}
+` +
+    `🚗 <b>Davlat raqami:</b> <code>${plate}</code>
+` +
+    `📄 <b>Tex.pasport:</b> <code>${tech}</code>
+` +
+    `🪪 <b>Egasi pasporti:</b> <code>${owner_pass}</code> (${owner_dob})
+` +
+    `⏳ <b>Muddat:</b> ${perEl.options[perEl.selectedIndex].text}
+` +
+    `👥 <b>Tarif:</b> ${tarEl.options[tarEl.selectedIndex].text}
+` +
+    `📋 <b>Haydovchilar:</b>
+${driversText}
+` +
+    `📞 <b>Telefon:</b> <code>${phone}</code>
+` +
+    `💰 <b>Jami summa:</b> ${price.toLocaleString("ru-RU")} so'm
+` +
+    `🎁 <b>25% Bonus:</b> ${bonus.toLocaleString("ru-RU")} so'm`;
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: ADMIN_ID,
+        text: adminText,
+        parse_mode: "HTML"
+      })
+    });
+    const jsonRes = await res.json();
+    if (jsonRes.ok) {
+      if (userId) {
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: userId,
+            text: "✅ <b>Arizangiz qabul qilindi!</b>
+
+Operatorlarimiz tez orada tekshirib, to'lov havolasini yuborishadi.",
+            parse_mode: "HTML"
+          })
+        });
+      }
+      msg.style.color = "#198754";
+      msg.innerText = "✅ Arizangiz muvaffaqiyatli yuborildi!";
+      btn.innerText = "✅ YUBORILDI";
+      setTimeout(() => { if (tg) tg.close(); }, 1500);
+    } else {
+      throw new Error(jsonRes.description || "Telegram API xatosi");
+    }
+  } catch (e) {
+    msg.style.color = "#dc3545";
+    msg.innerText = "❌ Xatolik: " + e.message;
+    btn.disabled = false;
+    btn.innerText = "✅ QAYTA YUBORISH";
+  }
+}
+
+calcPrice();
 </script>
 </body>
 </html>

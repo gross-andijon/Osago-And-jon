@@ -101,13 +101,13 @@
 <body>
 
 <div class="header">
-  <div class="brand">AVTO SUG'URTA <span>24/7</span></div>
+  <div class="brand">AVTO SUGURTA <span>24/7</span></div>
   <div class="bonus-badge">🎁 25% KESHBEK</div>
 </div>
 
 <div class="card">
   <div class="main-title">OSAGO ni onlayn rasmiylashtirish</div>
-  <div class="step-subtitle" id="stepSubtitle">1-qadam: Avtomobil ma'lumotlari</div>
+  <div class="step-subtitle" id="stepSubtitle">1-qadam: Avtomobil malumotlari</div>
   
   <div class="progress-bar">
     <div class="progress-seg active" id="seg1"></div>
@@ -119,14 +119,14 @@
 
   <div class="error-msg" id="errorBox"></div>
 
-  <!-- 1-QADAM: AVTOMOBIL MA'LUMOTLARI -->
+  <!-- 1-QADAM -->
   <div class="step-section active" id="step1">
     <label class="label">Davlat raqam <span>*</span></label>
     <div class="input-box">
       <input type="text" id="regionCode" maxlength="2" placeholder="01" style="width: 38px; text-align: center; text-transform: uppercase;">
       <div class="divider"></div>
       <input type="text" id="carNum" maxlength="8" placeholder="A 123 AA" style="text-transform: uppercase;">
-      <div class="uz-flag">🇺🇿 UZ</div>
+      <div class="uz-flag">UZ</div>
     </div>
 
     <label class="label">Tex. pasport seriya va raqami <span>*</span></label>
@@ -138,22 +138,22 @@
 
     <div class="checkbox-row">
       <input type="checkbox" id="agreeCheck" checked>
-      <label for="agreeCheck">Shaxsiy ma'lumotlarim qayta ishlanishiga, SMS olishga va ommaviy oferta shartlariga roziman</label>
+      <label for="agreeCheck">Shaxsiy malumotlarim qayta ishlanishiga, SMS olishga va ommaviy oferta shartlariga roziman</label>
     </div>
 
     <div class="price-row">
       <div class="price-label">Polis narxi</div>
-      <div class="price-val" id="price1">160 000 so'm</div>
+      <div class="price-val" id="price1">160 000 som</div>
     </div>
-    <div class="bonus-note" id="bonus1">🎁 Sizning bonusingiz (25%): 40 000 so'm</div>
+    <div class="bonus-note" id="bonus1">🎁 Sizning bonusingiz (25%): 40 000 som</div>
 
-    <button type="button" class="btn-next" style="width:100%;" id="btnStep1">Davom etish &gt;</button>
+    <button type="button" class="btn-next" style="width:100%;" id="btnNext1">Davom etish &gt;</button>
   </div>
 
-  <!-- 2-QADAM: AVTOMOBIL EGASI -->
+  <!-- 2-QADAM -->
   <div class="step-section" id="step2">
     <h3 style="font-size:18px; margin-bottom:4px;">Egasining pasportini kiriting</h3>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Ma'lumotlar polisga avtomobil egasi sifatida yoziladi</p>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Malumotlar polisga avtomobil egasi sifatida yoziladi</p>
 
     <label class="label">Pasport seriyasi va raqami <span>*</span></label>
     <div class="input-box">
@@ -170,47 +170,47 @@
 
     <div class="price-row">
       <div class="price-label">Polis narxi</div>
-      <div class="price-val" id="price2">160 000 so'm</div>
+      <div class="price-val" id="price2">160 000 som</div>
     </div>
-    <div class="bonus-note" id="bonus2">🎁 Sizning bonusingiz (25%): 40 000 so'm</div>
+    <div class="bonus-note" id="bonus2">🎁 Sizning bonusingiz (25%): 40 000 som</div>
 
     <div class="btn-row">
-      <button type="button" class="btn-back" onclick="goStep(1)">&lt;</button>
-      <button type="button" class="btn-next" onclick="goStep(3)">Davom etish &gt;</button>
+      <button type="button" class="btn-back" id="btnBack2">&lt;</button>
+      <button type="button" class="btn-next" id="btnNext2">Davom etish &gt;</button>
     </div>
   </div>
 
-  <!-- 3-QADAM: POLIS TAFSILOTLARI -->
+  <!-- 3-QADAM -->
   <div class="step-section" id="step3">
     <h3 style="font-size:18px; margin-bottom:12px;">Polis turini tanlang</h3>
 
-    <div class="radio-card selected" id="cardCheklangan" onclick="selectTariff('Cheklangan')">
+    <div class="radio-card selected" id="cardCheklangan">
       <div class="radio-header">
         <div class="radio-circle"></div>
         <div class="radio-title">Cheklangan</div>
       </div>
-      <div class="radio-price" id="tariffPriceLimited">160 000 so'm</div>
+      <div class="radio-price" id="tariffPriceLimited">160 000 som</div>
       <div class="radio-desc">
-        5 nafargacha sug'urta<br>
-        — Haydovchilarning hujjatlarini qo'shish kerak<br>
-        — «Peregon»ni buyurtma qilish mumkin emas
+        5 nafargacha sugurta<br>
+        — Haydovchilarning hujjatlarini qoshish kerak<br>
+        — Peregonni buyurtma qilish mumkin emas
       </div>
     </div>
 
-    <div class="radio-card" id="cardVIP" onclick="selectTariff('Cheklanmagan')">
+    <div class="radio-card" id="cardVIP">
       <div class="radio-header">
         <div class="radio-circle"></div>
         <div class="radio-title">Cheklanmagan (VIP)</div>
       </div>
-      <div class="radio-price" id="tariffPriceVip">320 000 so'm</div>
+      <div class="radio-price" id="tariffPriceVip">320 000 som</div>
       <div class="radio-desc">
-        Haydovchilarni qo'shish shart emas<br>
-        ✓ Haydovchilarning hujjatlarini qo'shish shart emas<br>
-        ✓ «Peregon»ni buyurtma qilish mumkin
+        Haydovchilarni qoshish shart emas<br>
+        ✓ Haydovchilarning hujjatlarini qoshish shart emas<br>
+        ✓ Peregonni buyurtma qilish mumkin
       </div>
     </div>
 
-    <label class="label" style="margin-top:10px;">Sug'urta muddati <span>*</span></label>
+    <label class="label" style="margin-top:10px;">Sugurta muddati <span>*</span></label>
     <div class="input-box">
       <select id="durationSelect">
         <option value="1 yil">1 yil (365 kun)</option>
@@ -218,69 +218,69 @@
       </select>
     </div>
 
-    <label class="label">Sug'urta boshlanishi <span>*</span></label>
+    <label class="label">Sugurta boshlanishi <span>*</span></label>
     <div class="input-box">
       <input type="date" id="startDate">
     </div>
 
     <div class="btn-row">
-      <button type="button" class="btn-back" onclick="goStep(2)">&lt;</button>
-      <button type="button" class="btn-next" onclick="goStep(4)">Davom etish &gt;</button>
+      <button type="button" class="btn-back" id="btnBack3">&lt;</button>
+      <button type="button" class="btn-next" id="btnNext3">Davom etish &gt;</button>
     </div>
   </div>
 
-  <!-- 4-QADAM: HAYDOVCHILARNI QO'SHISH -->
+  <!-- 4-QADAM -->
   <div class="step-section" id="step4">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
       <h3 style="font-size:18px;">Haydovchilar</h3>
       <span style="font-size:14px; color:var(--muted); font-weight:600;" id="driverCountLabel">1 / 5</span>
     </div>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Rulga o'tiradigan barcha kishilarni qo'shing — 5 nafargacha. Narx o'zgarmaydi.</p>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Rulga otiradigan barcha kishilarni qoshing — 5 nafargacha. Narx ozgarmaydi.</p>
 
     <div id="driversContainer"></div>
-    <button type="button" class="btn-add-driver" id="addDriverBtn" onclick="addDriver()">+ Yana haydovchi qo'shish</button>
+    <button type="button" class="btn-add-driver" id="addDriverBtn">+ Yana haydovchi qoshish</button>
 
     <div class="price-row">
-      <div class="price-label">Jami to'lov</div>
-      <div class="price-val" id="price4">160 000 so'm</div>
+      <div class="price-label">Jami tolov</div>
+      <div class="price-val" id="price4">160 000 som</div>
     </div>
 
     <div class="btn-row">
-      <button type="button" class="btn-back" onclick="goStep(3)">&lt;</button>
-      <button type="button" class="btn-next" onclick="goStep(5)">To'lovga o'tish &gt;</button>
+      <button type="button" class="btn-back" id="btnBack4">&lt;</button>
+      <button type="button" class="btn-next" id="btnNext4">Tolovga otish &gt;</button>
     </div>
   </div>
 
-  <!-- 5-QADAM: TO'LOV USULI -->
+  <!-- 5-QADAM -->
   <div class="step-section" id="step5">
-    <h3 style="font-size:18px; margin-bottom:4px;">To'lov usulini tanlang</h3>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Ariza yuborilgach, operatorimiz sizga OSAGO rasmiy to'lov havolasini (link) yuboradi.</p>
+    <h3 style="font-size:18px; margin-bottom:4px;">Tolov usulini tanlang</h3>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Ariza yuborilgach, operatorimiz sizga OSAGO rasmiy tolov havolasini (link) yuboradi.</p>
 
-    <div class="radio-card selected" id="payClick" onclick="selectPayment('CLICK')">
+    <div class="radio-card selected" id="payClick">
       <div class="radio-header">
         <div class="radio-circle"></div>
         <div class="radio-title">Click</div>
       </div>
-      <div class="radio-desc" style="margin-top:2px;">Click to'lov havolasi orqali</div>
+      <div class="radio-desc" style="margin-top:2px;">Click tolov havolasi orqali</div>
     </div>
 
-    <div class="radio-card" id="payPayme" onclick="selectPayment('PAYME')">
+    <div class="radio-card" id="payPayme">
       <div class="radio-header">
         <div class="radio-circle"></div>
         <div class="radio-title">Payme</div>
       </div>
-      <div class="radio-desc" style="margin-top:2px;">Payme to'lov havolasi orqali</div>
+      <div class="radio-desc" style="margin-top:2px;">Payme tolov havolasi orqali</div>
     </div>
 
     <div class="price-row" style="margin-top:16px;">
-      <div class="price-label">Jami to'lov summasi</div>
-      <div class="price-val" id="price5">160 000 so'm</div>
+      <div class="price-label">Jami tolov summasi</div>
+      <div class="price-val" id="price5">160 000 som</div>
     </div>
-    <div class="bonus-note" id="bonus5">🎁 Hamyoningizga 25% keshbek: 40 000 so'm</div>
+    <div class="bonus-note" id="bonus5">🎁 Hamyoningizga 25% keshbek: 40 000 som</div>
 
     <div class="btn-row">
-      <button type="button" class="btn-back" onclick="prevFromStep5()">&lt;</button>
-      <button type="button" class="btn-next" onclick="submitOrder()">Arizani yuborish ✅</button>
+      <button type="button" class="btn-back" id="btnBack5">&lt;</button>
+      <button type="button" class="btn-next" id="btnSubmit">Arizani yuborish ✅</button>
     </div>
   </div>
 </div>
@@ -299,130 +299,122 @@
   </div>
   <div class="summary-line">
     <span>25% Bonus keshbek:</span>
-    <span style="color:var(--success);" id="sumBonus">40 000 so'm</span>
+    <span style="color:var(--success);" id="sumBonus">40 000 som</span>
   </div>
 </div>
 
 <script>
+window.addEventListener("DOMContentLoaded", function() {
   try {
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.expand();
     }
   } catch (e) {}
 
-  let currentStep = 1;
-  let selectedTariff = 'Cheklangan';
-  let selectedPayment = 'CLICK';
-  let drivers = [{ passSer: '', passNum: '', dob: '', relation: "O'zi (Egasi)" }];
+  var currentStep = 1;
+  var selectedTariff = "Cheklangan";
+  var selectedPayment = "CLICK";
+  var drivers = [{ passSer: "", passNum: "", dob: "", relation: "Ozi (Egasi)" }];
 
-  const today = new Date().toISOString().split('T')[0];
-  document.getElementById('startDate').value = today;
-  document.getElementById('startDate').min = today;
+  var startInput = document.getElementById("startDate");
+  if (startInput) {
+    var today = new Date().toISOString().split("T")[0];
+    startInput.value = today;
+    startInput.min = today;
+  }
 
   function formatSum(num) {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
   }
 
   function calculateAmounts() {
-    const reg = document.getElementById('regionCode').value.trim();
-    const isTashkent = (reg === '01' || reg === '10');
-    const duration = document.getElementById('durationSelect').value;
+    var reg = document.getElementById("regionCode").value.trim();
+    var isTashkent = (reg === "01" || reg === "10");
+    var duration = document.getElementById("durationSelect").value;
 
-    const limBase = isTashkent ? 192000 : 160000;
-    const vipBase = isTashkent ? 384000 : 320000;
+    var limBase = isTashkent ? 192000 : 160000;
+    var vipBase = isTashkent ? 384000 : 320000;
 
-    let amount = (selectedTariff === 'Cheklanmagan') ? vipBase : limBase;
-    let limShow = limBase;
-    let vipShow = vipBase;
+    var amount = (selectedTariff === "Cheklanmagan") ? vipBase : limBase;
+    var limShow = limBase;
+    var vipShow = vipBase;
 
-    if (duration === '6 oy') {
+    if (duration === "6 oy") {
       amount = Math.round(amount * 0.7);
       limShow = Math.round(limBase * 0.7);
       vipShow = Math.round(vipBase * 0.7);
     }
-    const bonus = Math.round(amount * 0.25);
-    return { amount, bonus, limShow, vipShow };
+    var bonus = Math.round(amount * 0.25);
+    return { amount: amount, bonus: bonus, limShow: limShow, vipShow: vipShow };
   }
 
   function updatePrice() {
-    const { amount, bonus, limShow, vipShow } = calculateAmounts();
-    const fAmount = formatSum(amount);
-    const fBonus = formatSum(bonus);
+    var res = calculateAmounts();
+    var fAmount = formatSum(res.amount);
+    var fBonus = formatSum(res.bonus);
 
-    ['price1', 'price2', 'price4', 'price5'].forEach(function(id) {
-      const el = document.getElementById(id);
+    var pIds = ["price1", "price2", "price4", "price5"];
+    for (var i = 0; i < pIds.length; i++) {
+      var el = document.getElementById(pIds[i]);
       if (el) el.innerText = fAmount;
-    });
-    ['bonus1', 'bonus2', 'bonus5'].forEach(function(id) {
-      const el = document.getElementById(id);
-      if (el) el.innerText = "🎁 Sizning bonusingiz (25%): " + fBonus;
-    });
+    }
+    var bIds = ["bonus1", "bonus2", "bonus5"];
+    for (var j = 0; j < bIds.length; j++) {
+      var bel = document.getElementById(bIds[j]);
+      if (bel) bel.innerText = "🎁 Sizning bonusingiz (25%): " + fBonus;
+    }
 
-    document.getElementById('tariffPriceLimited').innerText = formatSum(limShow);
-    document.getElementById('tariffPriceVip').innerText = formatSum(vipShow);
+    document.getElementById("tariffPriceLimited").innerText = formatSum(res.limShow);
+    document.getElementById("tariffPriceVip").innerText = formatSum(res.vipShow);
 
-    const reg = document.getElementById('regionCode').value.toUpperCase().trim();
-    const num = document.getElementById('carNum').value.toUpperCase().replace(/\s+/g, '');
-    const fullCar = reg + num;
-    document.getElementById('sumCar').innerText = fullCar || '—';
+    var reg = document.getElementById("regionCode").value.toUpperCase().trim();
+    var num = document.getElementById("carNum").value.toUpperCase().replace(/\s+/g, "");
+    document.getElementById("sumCar").innerText = (reg + num) || "—";
 
-    const dur = document.getElementById('durationSelect').value;
-    const typeText = selectedTariff === 'Cheklangan' ? '5 kishigacha' : 'Cheklanmagan (VIP)';
-    document.getElementById('summarySub').innerText = dur + ' • ' + selectedTariff;
-    document.getElementById('sumType').innerText = typeText;
-    document.getElementById('sumBonus').innerText = fBonus;
-  }
-
-  function selectTariff(type) {
-    selectedTariff = type;
-    document.getElementById('cardCheklangan').classList.toggle('selected', type === 'Cheklangan');
-    document.getElementById('cardVIP').classList.toggle('selected', type === 'Cheklanmagan');
-    updatePrice();
-  }
-
-  function selectPayment(method) {
-    selectedPayment = method;
-    document.getElementById('payClick').classList.toggle('selected', method === 'CLICK');
-    document.getElementById('payPayme').classList.toggle('selected', method === 'PAYME');
+    var dur = document.getElementById("durationSelect").value;
+    var typeText = selectedTariff === "Cheklangan" ? "5 kishigacha" : "Cheklanmagan (VIP)";
+    document.getElementById("summarySub").innerText = dur + " • " + selectedTariff;
+    document.getElementById("sumType").innerText = typeText;
+    document.getElementById("sumBonus").innerText = fBonus;
   }
 
   function showError(msg) {
-    const box = document.getElementById('errorBox');
-    if (!msg) { box.style.display = 'none'; return; }
+    var box = document.getElementById("errorBox");
+    if (!msg) { box.style.display = "none"; return; }
     box.innerText = "⚠️ " + msg;
-    box.style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    box.style.display = "block";
+    window.scrollTo(0, 0);
   }
 
   function validateStep(stepNum) {
     if (stepNum === 1) {
-      const reg = document.getElementById('regionCode').value.trim();
-      const num = document.getElementById('carNum').value.replace(/\s+/g, '').trim();
-      const tSer = document.getElementById('techSer').value.trim();
-      const tNum = document.getElementById('techNum').value.trim();
-      const agree = document.getElementById('agreeCheck').checked;
-      if (reg.length < 2 || num.length < 5) return "Davlat raqamini to'liq kiriting (Masalan: 69 | N906NB)";
-      if (tSer.length < 3 || tNum.length < 7) return "Texpassport seriya (3 harf) va raqamini (7 raqam) to'liq kiriting";
-      if (!agree) return "Davom etish uchun ommaviy oferta shartlariga rozilik belgisini qo'ying";
+      var reg = document.getElementById("regionCode").value.trim();
+      var num = document.getElementById("carNum").value.replace(/\s+/g, "").trim();
+      var tSer = document.getElementById("techSer").value.trim();
+      var tNum = document.getElementById("techNum").value.trim();
+      var agree = document.getElementById("agreeCheck").checked;
+      if (reg.length < 2 || num.length < 5) return "Davlat raqamini toliq kiriting (Masalan: 69 | N906NB)";
+      if (tSer.length < 3 || tNum.length < 7) return "Texpassport seriya (3 harf) va raqamini (7 raqam) toliq kiriting";
+      if (!agree) return "Davom etish uchun ommaviy oferta shartlariga rozilik belgisini qoying";
     }
     if (stepNum === 2) {
-      const pSer = document.getElementById('passSer').value.trim();
-      const pNum = document.getElementById('passNum').value.trim();
-      const phone = document.getElementById('phoneNum').value.replace(/\D/g, '');
-      if (pSer.length < 2 || pNum.length < 7) return "Avtomobil egasining pasport seriya (2 harf) va raqamini (7 raqam) to'liq kiriting";
-      if (phone.length < 9) return "Telefon raqamingizni to'liq kiriting (9 ta raqam)";
+      var pSer = document.getElementById("passSer").value.trim();
+      var pNum = document.getElementById("passNum").value.trim();
+      var phone = document.getElementById("phoneNum").value.replace(/\D/g, "");
+      if (pSer.length < 2 || pNum.length < 7) return "Avtomobil egasining pasport seriya (2 harf) va raqamini (7 raqam) toliq kiriting";
+      if (phone.length < 9) return "Telefon raqamingizni toliq kiriting (9 ta raqam)";
     }
     if (stepNum === 3) {
-      const dt = document.getElementById('startDate').value;
-      if (!dt) return "Sug'urta boshlanish sanasini tanlang";
+      var dt = document.getElementById("startDate").value;
+      if (!dt) return "Sugurta boshlanish sanasini tanlang";
     }
-    if (stepNum === 4 && selectedTariff === 'Cheklangan') {
-      for (let i = 0; i < drivers.length; i++) {
+    if (stepNum === 4 && selectedTariff === "Cheklangan") {
+      for (var i = 0; i < drivers.length; i++) {
         if (drivers[i].passSer.trim().length < 2 || drivers[i].passNum.trim().length < 7) {
-          return (i + 1) + "-haydovchining pasport seriya va raqamini to'liq kiriting";
+          return (i + 1) + "-haydovchining pasport seriya va raqamini toliq kiriting";
         }
         if (drivers[i].dob.trim().length < 8) {
-          return (i + 1) + "-haydovchining tug'ilgan sanasini kiriting (Masalan: 26/09/1983)";
+          return (i + 1) + "-haydovchining tugilgan sanasini kiriting (Masalan: 26/09/1983)";
         }
       }
     }
@@ -432,125 +424,188 @@
   function goStep(targetStep) {
     showError(null);
     if (targetStep > currentStep) {
-      const err = validateStep(currentStep);
-      if (err) return showError(err);
-
-      if (currentStep === 3 && targetStep === 4 && selectedTariff === 'Cheklanmagan') {
+      var err = validateStep(currentStep);
+      if (err) { showError(err); return; }
+      if (currentStep === 3 && targetStep === 4 && selectedTariff === "Cheklanmagan") {
         targetStep = 5;
       }
     }
-
     currentStep = targetStep;
-    const titles = {
-      1: "1-qadam: Avtomobil ma'lumotlari",
-      2: "2-qadam: Avtomobil egasi ma'lumotlari",
+    var titles = {
+      1: "1-qadam: Avtomobil malumotlari",
+      2: "2-qadam: Avtomobil egasi malumotlari",
       3: "3-qadam: Polis tafsilotlari",
-      4: "4-qadam: Haydovchilarni qo'shish",
-      5: "5-qadam: Sug'urta polisi to'lovi"
+      4: "4-qadam: Haydovchilarni qoshish",
+      5: "5-qadam: Sugurta polisi tolovi"
     };
-    document.getElementById('stepSubtitle').innerText = titles[targetStep];
-
-    for (let i = 1; i <= 5; i++) {
-      document.getElementById('step' + i).classList.toggle('active', i === targetStep);
-      document.getElementById('seg' + i).classList.toggle('active', i <= targetStep);
+    document.getElementById("stepSubtitle").innerText = titles[targetStep];
+    for (var i = 1; i <= 5; i++) {
+      document.getElementById("step" + i).classList.toggle("active", i === targetStep);
+      document.getElementById("seg" + i).classList.toggle("active", i <= targetStep);
     }
     if (targetStep === 4) renderDrivers();
     updatePrice();
   }
 
-  function prevFromStep5() {
-    goStep(selectedTariff === 'Cheklanmagan' ? 3 : 4);
-  }
-
   function renderDrivers() {
-    const container = document.getElementById('driversContainer');
-    container.innerHTML = '';
-    document.getElementById('driverCountLabel').innerText = drivers.length + ' / 5';
-    document.getElementById('addDriverBtn').style.display = drivers.length >= 5 ? 'none' : 'block';
+    var container = document.getElementById("driversContainer");
+    container.innerHTML = "";
+    document.getElementById("driverCountLabel").innerText = drivers.length + " / 5";
+    document.getElementById("addDriverBtn").style.display = drivers.length >= 5 ? "none" : "block";
 
-    const relations = ["O'zi (Egasi)", "Turmush o'rtog'i", "Farzandi", "Ota-onasi", "Aka-uka / Opa-singil", "Boshqa qarindosh"];
+    var relations = ["Ozi (Egasi)", "Turmush ortogi", "Farzandi", "Ota-onasi", "Aka-uka / Opa-singil", "Boshqa qarindosh"];
 
     drivers.forEach(function(drv, idx) {
-      const relOptions = relations.map(function(r) {
-        return '<option value="' + r + '" ' + (drv.relation === r ? 'selected' : '') + '>' + r + '</option>';
-      }).join('');
+      var div = document.createElement("div");
+      div.className = "driver-box";
 
-      const delBtn = drivers.length > 1
-        ? '<button type="button" onclick="removeDriver(' + idx + ')" style="border:none; background:#fee2e2; color:#dc2626; padding:6px 10px; border-radius:8px; cursor:pointer; font-weight:700;">✕</button>'
-        : '';
+      var head = document.createElement("div");
+      head.className = "driver-head";
+      head.innerHTML = "<div style='display:flex;align-items:center;gap:10px;'><div class='driver-num'>" + (idx + 1) + "</div><div><div style='font-weight:700;font-size:14px;'>Haydovchi #" + (idx + 1) + "</div><div style='font-size:12px;color:var(--muted);'>Malumotlarni toliq kiriting</div></div></div>";
+      if (drivers.length > 1) {
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.innerText = "✕";
+        delBtn.style.cssText = "border:none;background:#fee2e2;color:#dc2626;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700;";
+        delBtn.onclick = function() { drivers.splice(idx, 1); renderDrivers(); };
+        head.appendChild(delBtn);
+      }
+      div.appendChild(head);
 
-      const div = document.createElement('div');
-      div.className = 'driver-box';
-      div.innerHTML =
-        '<div class="driver-head">' +
-          '<div style="display:flex; align-items:center; gap:10px;">' +
-            '<div class="driver-num">' + (idx + 1) + '</div>' +
-            '<div>' +
-              '<div style="font-weight:700; font-size:14px;">Haydovchi #' + (idx + 1) + '</div>' +
-              '<div style="font-size:12px; color:var(--muted);">Ma\'lumotlarni to\'liq kiriting</div>' +
-            '</div>' +
-          '</div>' +
-          delBtn +
-        '</div>' +
-        '<label class="label">Pasport seriyasi va raqami <span>*</span></label>' +
-        '<div class="input-box" style="margin-bottom:10px;">' +
-          '<input type="text" maxlength="2" placeholder="AD" value="' + drv.passSer + '" oninput="drivers[' + idx + '].passSer = this.value.toUpperCase()" style="width:44px; text-align:center; text-transform:uppercase;">' +
-          '<div class="divider"></div>' +
-          '<input type="tel" maxlength="7" placeholder="4672529" value="' + drv.passNum + '" oninput="drivers[' + idx + '].passNum = this.value">' +
-        '</div>' +
-        '<label class="label">Tug\'ilgan sana <span>*</span></label>' +
-        '<div class="input-box" style="margin-bottom:10px;">' +
-          '<input type="text" maxlength="10" placeholder="kk/oo/yyyy (Masalan: 26/09/1983)" value="' + drv.dob + '" oninput="drivers[' + idx + '].dob = this.value">' +
-        '</div>' +
-        '<label class="label">Qarindoshlik darajasi <span>*</span></label>' +
-        '<div class="input-box" style="margin-bottom:0;">' +
-          '<select onchange="drivers[' + idx + '].relation = this.value">' + relOptions + '</select>' +
-        '</div>';
+      var l1 = document.createElement("label");
+      l1.className = "label";
+      l1.innerHTML = "Pasport seriyasi va raqami <span>*</span>";
+      div.appendChild(l1);
+
+      var box1 = document.createElement("div");
+      box1.className = "input-box";
+      box1.style.marginBottom = "10px";
+      var inSer = document.createElement("input");
+      inSer.type = "text"; inSer.maxLength = 2; inSer.placeholder = "AD"; inSer.value = drv.passSer;
+      inSer.style.cssText = "width:44px;text-align:center;text-transform:uppercase;";
+      inSer.oninput = function() { drv.passSer = this.value.toUpperCase(); };
+      var divLine = document.createElement("div"); divLine.className = "divider";
+      var inNum = document.createElement("input");
+      inNum.type = "tel"; inNum.maxLength = 7; inNum.placeholder = "4672529"; inNum.value = drv.passNum;
+      inNum.oninput = function() { drv.passNum = this.value; };
+      box1.appendChild(inSer); box1.appendChild(divLine); box1.appendChild(inNum);
+      div.appendChild(box1);
+
+      var l2 = document.createElement("label");
+      l2.className = "label";
+      l2.innerHTML = "Tugilgan sana <span>*</span>";
+      div.appendChild(l2);
+
+      var box2 = document.createElement("div");
+      box2.className = "input-box";
+      box2.style.marginBottom = "10px";
+      var inDob = document.createElement("input");
+      inDob.type = "text"; inDob.maxLength = 10; inDob.placeholder = "kk/oo/yyyy (Masalan: 26/09/1983)"; inDob.value = drv.dob;
+      inDob.oninput = function() { drv.dob = this.value; };
+      box2.appendChild(inDob);
+      div.appendChild(box2);
+
+      var l3 = document.createElement("label");
+      l3.className = "label";
+      l3.innerHTML = "Qarindoshlik darajasi <span>*</span>";
+      div.appendChild(l3);
+
+      var box3 = document.createElement("div");
+      box3.className = "input-box";
+      box3.style.marginBottom = "0";
+      var sel = document.createElement("select");
+      for (var r = 0; r < relations.length; r++) {
+        var opt = document.createElement("option");
+        opt.value = relations[r]; opt.innerText = relations[r];
+        if (drv.relation === relations[r]) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      sel.onchange = function() { drv.relation = this.value; };
+      box3.appendChild(sel);
+      div.appendChild(box3);
+
       container.appendChild(div);
     });
   }
 
-  function addDriver() {
+  document.getElementById("regionCode").addEventListener("input", updatePrice);
+  document.getElementById("carNum").addEventListener("input", updatePrice);
+  document.getElementById("durationSelect").addEventListener("change", updatePrice);
+
+  document.getElementById("btnNext1").addEventListener("click", function() { goStep(2); });
+  document.getElementById("btnBack2").addEventListener("click", function() { goStep(1); });
+  document.getElementById("btnNext2").addEventListener("click", function() { goStep(3); });
+  document.getElementById("btnBack3").addEventListener("click", function() { goStep(2); });
+  document.getElementById("btnNext3").addEventListener("click", function() { goStep(4); });
+  document.getElementById("btnBack4").addEventListener("click", function() { goStep(3); });
+  document.getElementById("btnNext4").addEventListener("click", function() { goStep(5); });
+  document.getElementById("btnBack5").addEventListener("click", function() { goStep(selectedTariff === "Cheklanmagan" ? 3 : 4); });
+
+  document.getElementById("cardCheklangan").addEventListener("click", function() {
+    selectedTariff = "Cheklangan";
+    document.getElementById("cardCheklangan").classList.add("selected");
+    document.getElementById("cardVIP").classList.remove("selected");
+    updatePrice();
+  });
+
+  document.getElementById("cardVIP").addEventListener("click", function() {
+    selectedTariff = "Cheklanmagan";
+    document.getElementById("cardVIP").classList.add("selected");
+    document.getElementById("cardCheklangan").classList.remove("selected");
+    updatePrice();
+  });
+
+  document.getElementById("payClick").addEventListener("click", function() {
+    selectedPayment = "CLICK";
+    document.getElementById("payClick").classList.add("selected");
+    document.getElementById("payPayme").classList.remove("selected");
+  });
+
+  document.getElementById("payPayme").addEventListener("click", function() {
+    selectedPayment = "PAYME";
+    document.getElementById("payPayme").classList.add("selected");
+    document.getElementById("payClick").classList.remove("selected");
+  });
+
+  document.getElementById("addDriverBtn").addEventListener("click", function() {
     if (drivers.length < 5) {
-      drivers.push({ passSer: '', passNum: '', dob: '', relation: 'Farzandi' });
+      drivers.push({ passSer: "", passNum: "", dob: "", relation: "Farzandi" });
       renderDrivers();
     }
-  }
+  });
 
-  function removeDriver(idx) {
-    drivers.splice(idx, 1);
-    renderDrivers();
-  }
-
-  function submitOrder() {
+  document.getElementById("btnSubmit").addEventListener("click", function() {
     showError(null);
-    for (let s = 1; s <= 4; s++) {
-      if (s === 4 && selectedTariff === 'Cheklanmagan') continue;
-      const err = validateStep(s);
-      if (err) {
-        goStep(s);
-        return showError(err);
+    for (var s = 1; s <= 4; s++) {
+      if (s === 4 && selectedTariff === "Cheklanmagan") continue;
+      var err = validateStep(s);
+      if (err) { goStep(s); showError(err); return; }
+    }
+    var res = calculateAmounts();
+    var reg = document.getElementById("regionCode").value.toUpperCase().trim();
+    var num = document.getElementById("carNum").value.toUpperCase().replace(/\s+/g, "");
+    var tSer = document.getElementById("techSer").value.toUpperCase().trim();
+    var tNum = document.getElementById("techNum").value.trim();
+    var pSer = document.getElementById("passSer").value.toUpperCase().trim();
+    var pNum = document.getElementById("passNum").value.trim();
+    var phone = "+998" + document.getElementById("phoneNum").value.replace(/\D/g, "");
+    var duration = document.getElementById("durationSelect").value;
+    var rawDate = document.getElementById("startDate").value;
+    var parts = rawDate.split("-");
+    var startDate = parts[2] + "." + parts[1] + "." + parts[0];
+
+    var formattedDrivers = [];
+    if (selectedTariff === "Cheklangan") {
+      for (var i = 0; i < drivers.length; i++) {
+        formattedDrivers.push({
+          passport: drivers[i].passSer + drivers[i].passNum,
+          dob: drivers[i].dob,
+          relation: drivers[i].relation
+        });
       }
     }
 
-    const { amount, bonus } = calculateAmounts();
-    const reg = document.getElementById('regionCode').value.toUpperCase().trim();
-    const num = document.getElementById('carNum').value.toUpperCase().replace(/\s+/g, '');
-    const tSer = document.getElementById('techSer').value.toUpperCase().trim();
-    const tNum = document.getElementById('techNum').value.trim();
-    const pSer = document.getElementById('passSer').value.toUpperCase().trim();
-    const pNum = document.getElementById('passNum').value.trim();
-    const phone = "+998" + document.getElementById('phoneNum').value.replace(/\D/g, '');
-    const duration = document.getElementById('durationSelect').value;
-    const rawDate = document.getElementById('startDate').value;
-    const parts = rawDate.split('-');
-    const startDate = parts[2] + '.' + parts[1] + '.' + parts[0];
-
-    const formattedDrivers = selectedTariff === 'Cheklangan'
-      ? drivers.map(function(d) { return { passport: d.passSer + d.passNum, dob: d.dob, relation: d.relation }; })
-      : [];
-
-    const payload = {
+    var payload = {
       type: "osago_webapp",
       car_number: reg + num,
       tech_passport: tSer + tNum,
@@ -560,8 +615,8 @@
       duration: duration,
       start_date: startDate,
       payment_method: selectedPayment,
-      amount: amount,
-      bonus: bonus,
+      amount: res.amount,
+      bonus: res.bonus,
       drivers: formattedDrivers
     };
 
@@ -570,14 +625,10 @@
     } else {
       alert("Ariza tayyor! Telegram ichidan oching.");
     }
-  }
-
-  document.getElementById('regionCode').addEventListener('input', updatePrice);
-  document.getElementById('carNum').addEventListener('input', updatePrice);
-  document.getElementById('durationSelect').addEventListener('change', updatePrice);
-  document.getElementById('btnStep1').addEventListener('click', function() { goStep(2); });
+  });
 
   updatePrice();
+});
 </script>
 </body>
 </html>

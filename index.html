@@ -1,634 +1,788 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AVTO Sug'urta Markazi | OSAGO</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-  :root {
-    --primary: #1a2b5c;
-    --primary-hover: #122047;
-    --bg: #f3f5f9;
-    --card: #ffffff;
-    --text: #111827;
-    --muted: #6b7280;
-    --border: #d1d5db;
-    --success: #16a34a;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 12px; padding-bottom: 30px; }
-
-  .header { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px 14px; }
-  .brand { font-size: 20px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
-  .brand span { background: var(--primary); color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 6px; margin-left: 4px; vertical-align: middle; }
-  .bonus-badge { background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 20px; }
-
-  .card { background: var(--card); border-radius: 20px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); margin-bottom: 14px; }
-  .main-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-  .step-subtitle { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-
-  .progress-bar { display: flex; gap: 6px; margin-bottom: 20px; }
-  .progress-seg { flex: 1; height: 4px; background: #e5e7eb; border-radius: 4px; transition: 0.3s; }
-  .progress-seg.active { background: var(--primary); }
-
-  .label { font-size: 13px; font-weight: 600; margin-bottom: 6px; display: block; color: #374151; }
-  .label span { color: #ef4444; }
-  .input-box {
-    display: flex; align-items: center; border: 1.5px solid var(--border);
-    border-radius: 14px; padding: 11px 14px; background: #fff; margin-bottom: 14px;
-    transition: border-color 0.2s;
-  }
-  .input-box:focus-within { border-color: var(--primary); }
-  .input-box input, .input-box select {
-    border: none; outline: none; font-size: 16px; font-weight: 600; width: 100%; background: transparent; color: var(--text);
-  }
-  .input-box input::placeholder { color: #9ca3af; font-weight: 400; }
-  .divider { width: 1px; height: 22px; background: #e5e7eb; margin: 0 10px; }
-  .uz-flag { font-size: 11px; font-weight: 700; color: #0284c7; border: 1px solid #bae6fd; padding: 2px 6px; border-radius: 6px; background: #f0f9ff; }
-
-  .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0 18px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-  .checkbox-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
-
-  .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .price-label { font-size: 14px; color: var(--muted); }
-  .price-val { font-size: 18px; font-weight: 800; color: var(--text); }
-  .bonus-note { font-size: 12px; color: var(--success); font-weight: 600; text-align: right; margin-top: -10px; margin-bottom: 14px; }
-
-  .btn-row { display: flex; gap: 10px; }
-  .btn-back {
-    width: 48px; height: 50px; border-radius: 14px; border: 1.5px solid var(--border);
-    background: #fff; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .btn-next {
-    flex: 1; height: 50px; border-radius: 14px; border: none; background: var(--primary);
-    color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s;
-  }
-  .btn-next:active { background: var(--primary-hover); transform: scale(0.99); }
-
-  .radio-card {
-    border: 1.5px solid var(--border); border-radius: 16px; padding: 14px;
-    margin-bottom: 12px; cursor: pointer; transition: 0.2s;
-  }
-  .radio-card.selected { border-color: var(--primary); background: #f8faff; }
-  .radio-header { display: flex; align-items: center; gap: 10px; }
-  .radio-circle {
-    width: 20px; height: 20px; border-radius: 50%; border: 2px solid #9ca3af;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .radio-card.selected .radio-circle { border-color: var(--primary); border-width: 6px; }
-  .radio-title { font-size: 16px; font-weight: 700; }
-  .radio-price { font-size: 15px; font-weight: 700; color: var(--primary); margin-top: 4px; margin-left: 30px; }
-  .radio-desc { font-size: 12.5px; color: var(--muted); margin-top: 6px; margin-left: 30px; line-height: 1.45; }
-
-  .driver-box { border: 1.5px solid var(--primary); border-radius: 16px; padding: 14px; margin-bottom: 12px; background: #fff; }
-  .driver-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .driver-num { width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
-  .btn-add-driver { width: 100%; padding: 12px; border-radius: 14px; border: 1.5px dashed var(--primary); background: #f8faff; color: var(--primary); font-weight: 600; font-size: 14px; cursor: pointer; margin-bottom: 14px; }
-
-  .summary-card { background: var(--card); border-radius: 20px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
-  .summary-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-  .summary-sub { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-  .summary-line { display: flex; justify-content: space-between; font-size: 13.5px; padding: 6px 0; border-top: 1px solid #f3f4f6; }
-  .summary-line span:first-child { color: var(--muted); }
-  .summary-line span:last-child { font-weight: 600; }
-
-  .step-section { display: none; }
-  .step-section.active { display: block; }
-  .error-msg { color: #dc2626; font-size: 12.5px; margin-bottom: 12px; display: none; font-weight: 600; background: #fef2f2; padding: 10px 12px; border-radius: 10px; border: 1px solid #fecaca; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OSAGO Onlayn Rasmiylashtirish</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #1e293b;
+            padding: 16px;
+            padding-bottom: 40px;
+        }
+        .header {
+            background: linear-gradient(135deg, #0052cc 0%, #007bff 100%);
+            color: white;
+            padding: 18px 16px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 82, 204, 0.2);
+        }
+        .header h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .progress-bar {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .progress-step {
+            height: 5px;
+            flex: 1;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .progress-step.active {
+            background: #ffffff;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            margin-bottom: 16px;
+        }
+        .step-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .step-badge {
+            background: #e0f2fe;
+            color: #0284c7;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .plate-box {
+            display: flex;
+            align-items: center;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            height: 50px;
+        }
+        .plate-box:focus-within {
+            border-color: #0066ff;
+        }
+        .plate-region {
+            width: 65px;
+            border: none;
+            border-right: 2px solid #cbd5e1;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            outline: none;
+            height: 100%;
+        }
+        .plate-number {
+            flex: 1;
+            border: none;
+            padding: 0 12px;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            outline: none;
+            height: 100%;
+        }
+        .plate-uz {
+            padding: 0 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #0066ff;
+            border-left: 1px solid #e2e8f0;
+            height: 100%;
+            background: #f8fafc;
+        }
+        .passport-box {
+            display: flex;
+            gap: 8px;
+        }
+        .pass-seria {
+            width: 80px;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .pass-num {
+            flex: 1;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        input[type="text"], input[type="tel"], select {
+            width: 100%;
+            height: 46px;
+            padding: 0 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+            color: #0f172a;
+        }
+        input:focus, select:focus {
+            border-color: #0066ff;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+        }
+        .checkbox-row input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: #0066ff;
+        }
+        .tariff-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .tariff-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+        .tariff-card.selected {
+            border-color: #0066ff;
+            background: #eff6ff;
+        }
+        .tariff-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        .tariff-desc {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        .tariff-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0066ff;
+        }
+        .driver-card {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+        }
+        .driver-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+        .remove-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .add-driver-btn {
+            width: 100%;
+            height: 44px;
+            background: #eff6ff;
+            color: #0066ff;
+            border: 1.5px dashed #0066ff;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .pay-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .pay-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            background: #fff;
+        }
+        .pay-card.selected {
+            border-color: #0066ff;
+            background: #eff6ff;
+            color: #0066ff;
+        }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .btn {
+            flex: 1;
+            height: 48px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-primary {
+            background: #0066ff;
+            color: white;
+        }
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+            flex: 0.5;
+        }
+        .btn-success {
+            background: #16a34a;
+            color: white;
+        }
+        .summary-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .summary-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #475569;
+        }
+        .summary-row strong {
+            color: #0f172a;
+        }
+        .cashback-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+        .error-toast {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .step-section {
+            display: none;
+        }
+        .step-section.active {
+            display: block;
+        }
+    </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="brand">AVTO SUGURTA <span>24/7</span></div>
-  <div class="bonus-badge">🎁 25% KESHBEK</div>
-</div>
-
-<div class="card">
-  <div class="main-title">OSAGO ni onlayn rasmiylashtirish</div>
-  <div class="step-subtitle" id="stepSubtitle">1-qadam: Avtomobil malumotlari</div>
-  
-  <div class="progress-bar">
-    <div class="progress-seg active" id="seg1"></div>
-    <div class="progress-seg" id="seg2"></div>
-    <div class="progress-seg" id="seg3"></div>
-    <div class="progress-seg" id="seg4"></div>
-    <div class="progress-seg" id="seg5"></div>
-  </div>
-
-  <div class="error-msg" id="errorBox"></div>
-
-  <!-- 1-QADAM -->
-  <div class="step-section active" id="step1">
-    <label class="label">Davlat raqam <span>*</span></label>
-    <div class="input-box">
-      <input type="text" id="regionCode" maxlength="2" placeholder="01" style="width: 38px; text-align: center; text-transform: uppercase;">
-      <div class="divider"></div>
-      <input type="text" id="carNum" maxlength="8" placeholder="A 123 AA" style="text-transform: uppercase;">
-      <div class="uz-flag">UZ</div>
+    <div class="header">
+        <h1>OSAGO ni onlayn rasmiylashtirish</h1>
+        <p>Rasmiy E-Polis + 25% Keshbek</p>
+        <div class="progress-bar">
+            <div class="progress-step active" id="pb1"></div>
+            <div class="progress-step" id="pb2"></div>
+            <div class="progress-step" id="pb3"></div>
+            <div class="progress-step" id="pb4"></div>
+            <div class="progress-step" id="pb5"></div>
+        </div>
     </div>
 
-    <label class="label">Tex. pasport seriya va raqami <span>*</span></label>
-    <div class="input-box">
-      <input type="text" id="techSer" maxlength="3" placeholder="AAA" style="width: 52px; text-align: center; text-transform: uppercase;">
-      <div class="divider"></div>
-      <input type="tel" id="techNum" maxlength="7" placeholder="1234567">
+    <div class="error-toast" id="errorBox"></div>
+
+    <!-- 1-QADAM -->
+    <div class="card step-section active" id="step1">
+        <div class="step-title">
+            <span>Avtomobil ma'lumotlari</span>
+            <span class="step-badge">1 / 5</span>
+        </div>
+
+        <div class="form-group">
+            <label>Davlat raqami</label>
+            <div class="plate-box">
+                <input type="text" id="carRegion" class="plate-region" maxlength="2" placeholder="01" oninput="updateSummary()">
+                <input type="text" id="carNumber" class="plate-number" maxlength="8" placeholder="A 123 AA" oninput="updateSummary()">
+                <div class="plate-uz">
+                    <span>🇺🇿</span>
+                    <span>UZ</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Texnik pasport seriyasi va raqami</label>
+            <div class="passport-box">
+                <input type="text" id="techSeria" class="pass-seria" maxlength="3" placeholder="AAF">
+                <input type="tel" id="techNum" class="pass-num" maxlength="7" placeholder="1234567">
+            </div>
+        </div>
+
+        <div class="checkbox-row">
+            <input type="checkbox" id="agreeTerms" checked>
+            <label for="agreeTerms" style="margin:0; font-weight:400;">Ommaviy oferta va shaxsiy ma'lumotlarni qayta ishlash shartlariga roziman</label>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="nextStep(1)">Davom etish &gt;</button>
+        </div>
     </div>
 
-    <div class="checkbox-row">
-      <input type="checkbox" id="agreeCheck" checked>
-      <label for="agreeCheck">Shaxsiy malumotlarim qayta ishlanishiga, SMS olishga va ommaviy oferta shartlariga roziman</label>
+    <!-- 2-QADAM -->
+    <div class="card step-section" id="step2">
+        <div class="step-title">
+            <span>Avtomobil egasi ma'lumotlari</span>
+            <span class="step-badge">2 / 5</span>
+        </div>
+
+        <div class="form-group">
+            <label>Egasining pasport seriyasi va raqami</label>
+            <div class="passport-box">
+                <input type="text" id="ownerSeria" class="pass-seria" maxlength="2" placeholder="AD">
+                <input type="tel" id="ownerNum" class="pass-num" maxlength="7" placeholder="1234567">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Egasining tug'ilgan sanasi (KK.OO.YYYY)</label>
+            <input type="tel" id="ownerBirth" maxlength="10" placeholder="15.05.1990" oninput="formatDate(this)">
+        </div>
+
+        <div class="form-group">
+            <label>Bog'lanish uchun telefon raqami</label>
+            <input type="tel" id="ownerPhone" maxlength="17" value="+998 " placeholder="+998 90 123 45 67">
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">&lt; Orqaga</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Davom etish &gt;</button>
+        </div>
     </div>
 
-    <div class="price-row">
-      <div class="price-label">Polis narxi</div>
-      <div class="price-val" id="price1">160 000 som</div>
-    </div>
-    <div class="bonus-note" id="bonus1">🎁 Sizning bonusingiz (25%): 40 000 som</div>
+    <!-- 3-QADAM -->
+    <div class="card step-section" id="step3">
+        <div class="step-title">
+            <span>Polis tafsilotlari</span>
+            <span class="step-badge">3 / 5</span>
+        </div>
 
-    <button type="button" class="btn-next" style="width:100%;" id="btnNext1">Davom etish &gt;</button>
-  </div>
+        <label>Sug'urta turini tanlang</label>
+        <div class="tariff-grid">
+            <div class="tariff-card selected" id="tariffLimited" onclick="selectTariff('Cheklangan', 160000)">
+                <div class="tariff-title">Cheklangan</div>
+                <div class="tariff-desc">5 nafargacha yaqin qarindoshlar</div>
+                <div class="tariff-price">160 000 so'm</div>
+            </div>
+            <div class="tariff-card" id="tariffUnlimited" onclick="selectTariff('Cheklanmagan (VIP)', 320000)">
+                <div class="tariff-title">Cheklanmagan</div>
+                <div class="tariff-desc">Barcha haydovchilar uchun (VIP)</div>
+                <div class="tariff-price">320 000 so'm</div>
+            </div>
+        </div>
 
-  <!-- 2-QADAM -->
-  <div class="step-section" id="step2">
-    <h3 style="font-size:18px; margin-bottom:4px;">Egasining pasportini kiriting</h3>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Malumotlar polisga avtomobil egasi sifatida yoziladi</p>
+        <div class="form-group">
+            <label>Sug'urta muddati</label>
+            <select id="polisPeriod" onchange="updateSummary()">
+                <option value="1 yil">1 yil (12 oy)</option>
+                <option value="6 oy">6 oy (mavsumiy)</option>
+            </select>
+        </div>
 
-    <label class="label">Pasport seriyasi va raqami <span>*</span></label>
-    <div class="input-box">
-      <input type="text" id="passSer" maxlength="2" placeholder="AA" style="width: 44px; text-align: center; text-transform: uppercase;">
-      <div class="divider"></div>
-      <input type="tel" id="passNum" maxlength="7" placeholder="1234567">
-    </div>
+        <div class="form-group">
+            <label>Polis boshlanish sanasi (KK.OO.YYYY)</label>
+            <input type="tel" id="startDate" maxlength="10" placeholder="22.12.2026" oninput="formatDate(this)">
+        </div>
 
-    <label class="label">Telefon raqami <span>*</span></label>
-    <div class="input-box">
-      <span style="font-weight:600; margin-right:6px;">+998</span>
-      <input type="tel" id="phoneNum" maxlength="9" placeholder="90 123 45 67">
-    </div>
-
-    <div class="price-row">
-      <div class="price-label">Polis narxi</div>
-      <div class="price-val" id="price2">160 000 som</div>
-    </div>
-    <div class="bonus-note" id="bonus2">🎁 Sizning bonusingiz (25%): 40 000 som</div>
-
-    <div class="btn-row">
-      <button type="button" class="btn-back" id="btnBack2">&lt;</button>
-      <button type="button" class="btn-next" id="btnNext2">Davom etish &gt;</button>
-    </div>
-  </div>
-
-  <!-- 3-QADAM -->
-  <div class="step-section" id="step3">
-    <h3 style="font-size:18px; margin-bottom:12px;">Polis turini tanlang</h3>
-
-    <div class="radio-card selected" id="cardCheklangan">
-      <div class="radio-header">
-        <div class="radio-circle"></div>
-        <div class="radio-title">Cheklangan</div>
-      </div>
-      <div class="radio-price" id="tariffPriceLimited">160 000 som</div>
-      <div class="radio-desc">
-        5 nafargacha sugurta<br>
-        — Haydovchilarning hujjatlarini qoshish kerak<br>
-        — Peregonni buyurtma qilish mumkin emas
-      </div>
+        <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(3)">&lt; Orqaga</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Davom etish &gt;</button>
+        </div>
     </div>
 
-    <div class="radio-card" id="cardVIP">
-      <div class="radio-header">
-        <div class="radio-circle"></div>
-        <div class="radio-title">Cheklanmagan (VIP)</div>
-      </div>
-      <div class="radio-price" id="tariffPriceVip">320 000 som</div>
-      <div class="radio-desc">
-        Haydovchilarni qoshish shart emas<br>
-        ✓ Haydovchilarning hujjatlarini qoshish shart emas<br>
-        ✓ Peregonni buyurtma qilish mumkin
-      </div>
+    <!-- 4-QADAM -->
+    <div class="card step-section" id="step4">
+        <div class="step-title">
+            <span>Haydovchilarni qo'shish</span>
+            <span class="step-badge">4 / 5</span>
+        </div>
+
+        <div id="driversList"></div>
+
+        <button type="button" class="add-driver-btn" id="addDriverBtn" onclick="addDriver()">+ Yana haydovchi qo'shish (maks. 5)</button>
+
+        <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(4)">&lt; Orqaga</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(4)">Davom etish &gt;</button>
+        </div>
     </div>
 
-    <label class="label" style="margin-top:10px;">Sugurta muddati <span>*</span></label>
-    <div class="input-box">
-      <select id="durationSelect">
-        <option value="1 yil">1 yil (365 kun)</option>
-        <option value="6 oy">6 oy (182 kun)</option>
-      </select>
+    <!-- 5-QADAM -->
+    <div class="card step-section" id="step5">
+        <div class="step-title">
+            <span>To'lov usulini tanlang</span>
+            <span class="step-badge">5 / 5</span>
+        </div>
+
+        <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+            Qaysi to'lov tizimi orqali to'lov havolasi (link) yuborilishini tanlang:
+        </p>
+
+        <div class="pay-grid">
+            <div class="pay-card selected" id="payClick" onclick="selectPayment('Click')">Click</div>
+            <div class="pay-card" id="payPayme" onclick="selectPayment('Payme')">Payme</div>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(5)">&lt; Orqaga</button>
+            <button type="button" class="btn btn-success" onclick="submitOrder()">Arizani yuborish ✅</button>
+        </div>
     </div>
 
-    <label class="label">Sugurta boshlanishi <span>*</span></label>
-    <div class="input-box">
-      <input type="date" id="startDate">
+    <!-- NATIJALAR -->
+    <div class="summary-card">
+        <div class="summary-title">Hisoblash natijalari</div>
+        <div class="summary-row">
+            <span>Davlat raqami:</span>
+            <strong id="sumCar">—</strong>
+        </div>
+        <div class="summary-row">
+            <span>Tarif:</span>
+            <strong id="sumTariff">Cheklangan</strong>
+        </div>
+        <div class="summary-row">
+            <span>Polis narxi:</span>
+            <strong id="sumPrice">160 000 so'm</strong>
+        </div>
+        <div class="summary-row">
+            <span>25% Keshbek (Hamyonga):</span>
+            <span class="cashback-badge" id="sumCashback">+40 000 so'm</span>
+        </div>
     </div>
 
-    <div class="btn-row">
-      <button type="button" class="btn-back" id="btnBack3">&lt;</button>
-      <button type="button" class="btn-next" id="btnNext3">Davom etish &gt;</button>
-    </div>
-  </div>
-
-  <!-- 4-QADAM -->
-  <div class="step-section" id="step4">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <h3 style="font-size:18px;">Haydovchilar</h3>
-      <span style="font-size:14px; color:var(--muted); font-weight:600;" id="driverCountLabel">1 / 5</span>
-    </div>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Rulga otiradigan barcha kishilarni qoshing — 5 nafargacha. Narx ozgarmaydi.</p>
-
-    <div id="driversContainer"></div>
-    <button type="button" class="btn-add-driver" id="addDriverBtn">+ Yana haydovchi qoshish</button>
-
-    <div class="price-row">
-      <div class="price-label">Jami tolov</div>
-      <div class="price-val" id="price4">160 000 som</div>
-    </div>
-
-    <div class="btn-row">
-      <button type="button" class="btn-back" id="btnBack4">&lt;</button>
-      <button type="button" class="btn-next" id="btnNext4">Tolovga otish &gt;</button>
-    </div>
-  </div>
-
-  <!-- 5-QADAM -->
-  <div class="step-section" id="step5">
-    <h3 style="font-size:18px; margin-bottom:4px;">Tolov usulini tanlang</h3>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Ariza yuborilgach, operatorimiz sizga OSAGO rasmiy tolov havolasini (link) yuboradi.</p>
-
-    <div class="radio-card selected" id="payClick">
-      <div class="radio-header">
-        <div class="radio-circle"></div>
-        <div class="radio-title">Click</div>
-      </div>
-      <div class="radio-desc" style="margin-top:2px;">Click tolov havolasi orqali</div>
-    </div>
-
-    <div class="radio-card" id="payPayme">
-      <div class="radio-header">
-        <div class="radio-circle"></div>
-        <div class="radio-title">Payme</div>
-      </div>
-      <div class="radio-desc" style="margin-top:2px;">Payme tolov havolasi orqali</div>
-    </div>
-
-    <div class="price-row" style="margin-top:16px;">
-      <div class="price-label">Jami tolov summasi</div>
-      <div class="price-val" id="price5">160 000 som</div>
-    </div>
-    <div class="bonus-note" id="bonus5">🎁 Hamyoningizga 25% keshbek: 40 000 som</div>
-
-    <div class="btn-row">
-      <button type="button" class="btn-back" id="btnBack5">&lt;</button>
-      <button type="button" class="btn-next" id="btnSubmit">Arizani yuborish ✅</button>
-    </div>
-  </div>
-</div>
-
-<!-- HISOBLASH NATIJALARI -->
-<div class="summary-card">
-  <div class="summary-title">Hisoblash natijalari</div>
-  <div class="summary-sub" id="summarySub">1 yil • Cheklangan</div>
-  <div class="summary-line">
-    <span>Davlat raqami:</span>
-    <span id="sumCar">—</span>
-  </div>
-  <div class="summary-line">
-    <span>Polis turi:</span>
-    <span id="sumType">5 kishigacha</span>
-  </div>
-  <div class="summary-line">
-    <span>25% Bonus keshbek:</span>
-    <span style="color:var(--success);" id="sumBonus">40 000 som</span>
-  </div>
-</div>
-
-<script>
-window.addEventListener("DOMContentLoaded", function() {
-  try {
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.expand();
-    }
-  } catch (e) {}
-
-  var currentStep = 1;
-  var selectedTariff = "Cheklangan";
-  var selectedPayment = "CLICK";
-  var drivers = [{ passSer: "", passNum: "", dob: "", relation: "Ozi (Egasi)" }];
-
-  var startInput = document.getElementById("startDate");
-  if (startInput) {
-    var today = new Date().toISOString().split("T")[0];
-    startInput.value = today;
-    startInput.min = today;
-  }
-
-  function formatSum(num) {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
-  }
-
-  function calculateAmounts() {
-    var reg = document.getElementById("regionCode").value.trim();
-    var isTashkent = (reg === "01" || reg === "10");
-    var duration = document.getElementById("durationSelect").value;
-
-    var limBase = isTashkent ? 192000 : 160000;
-    var vipBase = isTashkent ? 384000 : 320000;
-
-    var amount = (selectedTariff === "Cheklanmagan") ? vipBase : limBase;
-    var limShow = limBase;
-    var vipShow = vipBase;
-
-    if (duration === "6 oy") {
-      amount = Math.round(amount * 0.7);
-      limShow = Math.round(limBase * 0.7);
-      vipShow = Math.round(vipBase * 0.7);
-    }
-    var bonus = Math.round(amount * 0.25);
-    return { amount: amount, bonus: bonus, limShow: limShow, vipShow: vipShow };
-  }
-
-  function updatePrice() {
-    var res = calculateAmounts();
-    var fAmount = formatSum(res.amount);
-    var fBonus = formatSum(res.bonus);
-
-    var pIds = ["price1", "price2", "price4", "price5"];
-    for (var i = 0; i < pIds.length; i++) {
-      var el = document.getElementById(pIds[i]);
-      if (el) el.innerText = fAmount;
-    }
-    var bIds = ["bonus1", "bonus2", "bonus5"];
-    for (var j = 0; j < bIds.length; j++) {
-      var bel = document.getElementById(bIds[j]);
-      if (bel) bel.innerText = "🎁 Sizning bonusingiz (25%): " + fBonus;
-    }
-
-    document.getElementById("tariffPriceLimited").innerText = formatSum(res.limShow);
-    document.getElementById("tariffPriceVip").innerText = formatSum(res.vipShow);
-
-    var reg = document.getElementById("regionCode").value.toUpperCase().trim();
-    var num = document.getElementById("carNum").value.toUpperCase().replace(/\s+/g, "");
-    document.getElementById("sumCar").innerText = (reg + num) || "—";
-
-    var dur = document.getElementById("durationSelect").value;
-    var typeText = selectedTariff === "Cheklangan" ? "5 kishigacha" : "Cheklanmagan (VIP)";
-    document.getElementById("summarySub").innerText = dur + " • " + selectedTariff;
-    document.getElementById("sumType").innerText = typeText;
-    document.getElementById("sumBonus").innerText = fBonus;
-  }
-
-  function showError(msg) {
-    var box = document.getElementById("errorBox");
-    if (!msg) { box.style.display = "none"; return; }
-    box.innerText = "⚠️ " + msg;
-    box.style.display = "block";
-    window.scrollTo(0, 0);
-  }
-
-  function validateStep(stepNum) {
-    if (stepNum === 1) {
-      var reg = document.getElementById("regionCode").value.trim();
-      var num = document.getElementById("carNum").value.replace(/\s+/g, "").trim();
-      var tSer = document.getElementById("techSer").value.trim();
-      var tNum = document.getElementById("techNum").value.trim();
-      var agree = document.getElementById("agreeCheck").checked;
-      if (reg.length < 2 || num.length < 5) return "Davlat raqamini toliq kiriting (Masalan: 69 | N906NB)";
-      if (tSer.length < 3 || tNum.length < 7) return "Texpassport seriya (3 harf) va raqamini (7 raqam) toliq kiriting";
-      if (!agree) return "Davom etish uchun ommaviy oferta shartlariga rozilik belgisini qoying";
-    }
-    if (stepNum === 2) {
-      var pSer = document.getElementById("passSer").value.trim();
-      var pNum = document.getElementById("passNum").value.trim();
-      var phone = document.getElementById("phoneNum").value.replace(/\D/g, "");
-      if (pSer.length < 2 || pNum.length < 7) return "Avtomobil egasining pasport seriya (2 harf) va raqamini (7 raqam) toliq kiriting";
-      if (phone.length < 9) return "Telefon raqamingizni toliq kiriting (9 ta raqam)";
-    }
-    if (stepNum === 3) {
-      var dt = document.getElementById("startDate").value;
-      if (!dt) return "Sugurta boshlanish sanasini tanlang";
-    }
-    if (stepNum === 4 && selectedTariff === "Cheklangan") {
-      for (var i = 0; i < drivers.length; i++) {
-        if (drivers[i].passSer.trim().length < 2 || drivers[i].passNum.trim().length < 7) {
-          return (i + 1) + "-haydovchining pasport seriya va raqamini toliq kiriting";
+    <script>
+        const tg = window.Telegram ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.expand();
         }
-        if (drivers[i].dob.trim().length < 8) {
-          return (i + 1) + "-haydovchining tugilgan sanasini kiriting (Masalan: 26/09/1983)";
+
+        let selectedTariff = "Cheklangan";
+        let selectedPrice = 160000;
+        let selectedPayment = "Click";
+        let driverCount = 0;
+
+        // Bugungi sanani boshlanish sanasiga qo'yish
+        const today = new Date();
+        const dd = String(today.getDate()).padStart(2, '0');
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const yyyy = today.getFullYear();
+        document.getElementById('startDate').value = dd + '.' + mm + '.' + yyyy;
+
+        // Avtomatik nuqta qo'yuvchi funksiya (KK.OO.YYYY)
+        function formatDate(input) {
+            let val = input.value.replace(/\D/g, '');
+            if (val.length > 8) val = val.slice(0, 8);
+            let formatted = '';
+            if (val.length > 0) {
+                formatted = val.substring(0, 2);
+            }
+            if (val.length >= 3) {
+                formatted += '.' + val.substring(2, 4);
+            }
+            if (val.length >= 5) {
+                formatted += '.' + val.substring(4, 8);
+            }
+            input.value = formatted;
         }
-      }
-    }
-    return null;
-  }
 
-  function goStep(targetStep) {
-    showError(null);
-    if (targetStep > currentStep) {
-      var err = validateStep(currentStep);
-      if (err) { showError(err); return; }
-      if (currentStep === 3 && targetStep === 4 && selectedTariff === "Cheklanmagan") {
-        targetStep = 5;
-      }
-    }
-    currentStep = targetStep;
-    var titles = {
-      1: "1-qadam: Avtomobil malumotlari",
-      2: "2-qadam: Avtomobil egasi malumotlari",
-      3: "3-qadam: Polis tafsilotlari",
-      4: "4-qadam: Haydovchilarni qoshish",
-      5: "5-qadam: Sugurta polisi tolovi"
-    };
-    document.getElementById("stepSubtitle").innerText = titles[targetStep];
-    for (var i = 1; i <= 5; i++) {
-      document.getElementById("step" + i).classList.toggle("active", i === targetStep);
-      document.getElementById("seg" + i).classList.toggle("active", i <= targetStep);
-    }
-    if (targetStep === 4) renderDrivers();
-    updatePrice();
-  }
+        function showError(msg) {
+            const box = document.getElementById('errorBox');
+            box.textContent = msg;
+            box.style.display = 'block';
+            setTimeout(() => {
+                box.style.display = 'none';
+            }, 3500);
+        }
 
-  function renderDrivers() {
-    var container = document.getElementById("driversContainer");
-    container.innerHTML = "";
-    document.getElementById("driverCountLabel").innerText = drivers.length + " / 5";
-    document.getElementById("addDriverBtn").style.display = drivers.length >= 5 ? "none" : "block";
+        function updateSummary() {
+            const reg = document.getElementById('carRegion').value.toUpperCase().trim();
+            const num = document.getElementById('carNumber').value.toUpperCase().trim();
+            document.getElementById('sumCar').textContent = (reg || num) ? (reg + ' ' + num).trim() : '—';
+            document.getElementById('sumTariff').textContent = selectedTariff;
+            document.getElementById('sumPrice').textContent = selectedPrice.toLocaleString('ru-RU') + " so'm";
+            const cb = Math.round(selectedPrice * 0.25);
+            document.getElementById('sumCashback').textContent = "+" + cb.toLocaleString('ru-RU') + " so'm";
+        }
 
-    var relations = ["Ozi (Egasi)", "Turmush ortogi", "Farzandi", "Ota-onasi", "Aka-uka / Opa-singil", "Boshqa qarindosh"];
+        function selectTariff(name, price) {
+            selectedTariff = name;
+            selectedPrice = price;
+            document.getElementById('tariffLimited').classList.toggle('selected', name === 'Cheklangan');
+            document.getElementById('tariffUnlimited').classList.toggle('selected', name !== 'Cheklangan');
+            updateSummary();
+        }
 
-    drivers.forEach(function(drv, idx) {
-      var div = document.createElement("div");
-      div.className = "driver-box";
+        function selectPayment(method) {
+            selectedPayment = method;
+            document.getElementById('payClick').classList.toggle('selected', method === 'Click');
+            document.getElementById('payPayme').classList.toggle('selected', method === 'Payme');
+        }
 
-      var head = document.createElement("div");
-      head.className = "driver-head";
-      head.innerHTML = "<div style='display:flex;align-items:center;gap:10px;'><div class='driver-num'>" + (idx + 1) + "</div><div><div style='font-weight:700;font-size:14px;'>Haydovchi #" + (idx + 1) + "</div><div style='font-size:12px;color:var(--muted);'>Malumotlarni toliq kiriting</div></div></div>";
-      if (drivers.length > 1) {
-        var delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.innerText = "✕";
-        delBtn.style.cssText = "border:none;background:#fee2e2;color:#dc2626;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700;";
-        delBtn.onclick = function() { drivers.splice(idx, 1); renderDrivers(); };
-        head.appendChild(delBtn);
-      }
-      div.appendChild(head);
+        function addDriver() {
+            if (driverCount >= 5) {
+                showError("Maksimal 5 nafar haydovchi qo'shish mumkin!");
+                return;
+            }
+            driverCount++;
+            const list = document.getElementById('driversList');
+            const div = document.createElement('div');
+            div.className = 'driver-card';
+            div.id = 'driverCard_' + driverCount;
+            div.innerHTML = `
+                <div class="driver-header">
+                    <span>Haydovchi #${driverCount}</span>
+                    ${driverCount > 1 ? `<button type="button" class="remove-btn" onclick="removeDriver(${driverCount})">O'chirish</button>` : ''}
+                </div>
+                <div class="form-group">
+                    <label>Pasport seriyasi va raqami</label>
+                    <div class="passport-box">
+                        <input type="text" class="pass-seria drv-seria" maxlength="2" placeholder="AD">
+                        <input type="tel" class="pass-num drv-num" maxlength="7" placeholder="1234567">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tug'ilgan sanasi (KK.OO.YYYY)</label>
+                    <input type="tel" class="drv-birth" maxlength="10" placeholder="10.08.1995" oninput="formatDate(this)">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Qarindoshlik darajasi</label>
+                    <select class="drv-rel">
+                        <option value="O'zi (Transport vositasi egasi)">O'zi (Transport vositasi egasi)</option>
+                        <option value="Eri">Eri</option>
+                        <option value="Xotini">Xotini</option>
+                        <option value="O'g'li">O'g'li</option>
+                        <option value="Qizi">Qizi</option>
+                        <option value="Otasi">Otasi</option>
+                        <option value="Onasi">Onasi</option>
+                        <option value="Akasi">Akasi</option>
+                        <option value="Ukasi">Ukasi</option>
+                        <option value="Opasi">Opasi</option>
+                        <option value="Singlisi">Singlisi</option>
+                    </select>
+                </div>
+            `;
+            list.appendChild(div);
+            if (driverCount >= 5) {
+                document.getElementById('addDriverBtn').style.display = 'none';
+            }
+        }
 
-      var l1 = document.createElement("label");
-      l1.className = "label";
-      l1.innerHTML = "Pasport seriyasi va raqami <span>*</span>";
-      div.appendChild(l1);
+        function removeDriver(id) {
+            const el = document.getElementById('driverCard_' + id);
+            if (el) {
+                el.remove();
+                driverCount--;
+                document.getElementById('addDriverBtn').style.display = 'block';
+            }
+        }
 
-      var box1 = document.createElement("div");
-      box1.className = "input-box";
-      box1.style.marginBottom = "10px";
-      var inSer = document.createElement("input");
-      inSer.type = "text"; inSer.maxLength = 2; inSer.placeholder = "AD"; inSer.value = drv.passSer;
-      inSer.style.cssText = "width:44px;text-align:center;text-transform:uppercase;";
-      inSer.oninput = function() { drv.passSer = this.value.toUpperCase(); };
-      var divLine = document.createElement("div"); divLine.className = "divider";
-      var inNum = document.createElement("input");
-      inNum.type = "tel"; inNum.maxLength = 7; inNum.placeholder = "4672529"; inNum.value = drv.passNum;
-      inNum.oninput = function() { drv.passNum = this.value; };
-      box1.appendChild(inSer); box1.appendChild(divLine); box1.appendChild(inNum);
-      div.appendChild(box1);
+        // Boshlang'ich 1-haydovchini qo'shish
+        addDriver();
 
-      var l2 = document.createElement("label");
-      l2.className = "label";
-      l2.innerHTML = "Tugilgan sana <span>*</span>";
-      div.appendChild(l2);
+        function goToStep(stepNum) {
+            document.querySelectorAll('.step-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + stepNum).classList.add('active');
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('pb' + i).classList.toggle('active', i <= stepNum);
+            }
+            window.scrollTo(0, 0);
+        }
 
-      var box2 = document.createElement("div");
-      box2.className = "input-box";
-      box2.style.marginBottom = "10px";
-      var inDob = document.createElement("input");
-      inDob.type = "text"; inDob.maxLength = 10; inDob.placeholder = "kk/oo/yyyy (Masalan: 26/09/1983)"; inDob.value = drv.dob;
-      inDob.oninput = function() { drv.dob = this.value; };
-      box2.appendChild(inDob);
-      div.appendChild(box2);
+        function nextStep(current) {
+            if (current === 1) {
+                const reg = document.getElementById('carRegion').value.trim();
+                const num = document.getElementById('carNumber').value.trim();
+                const tSer = document.getElementById('techSeria').value.trim();
+                const tNum = document.getElementById('techNum').value.trim();
+                const agreed = document.getElementById('agreeTerms').checked;
 
-      var l3 = document.createElement("label");
-      l3.className = "label";
-      l3.innerHTML = "Qarindoshlik darajasi <span>*</span>";
-      div.appendChild(l3);
+                if (reg.length < 2 || num.length < 5) {
+                    showError("Iltimos, davlat raqamini to'liq kiriting!");
+                    return;
+                }
+                if (tSer.length < 3 || tNum.length < 7) {
+                    showError("Texnik pasport seriyasi (3 harf) va raqamini (7 raqam) to'liq kiriting!");
+                    return;
+                }
+                if (!agreed) {
+                    showError("Davom etish uchun oferta shartlariga rozilik belgisini qo'ying!");
+                    return;
+                }
+                goToStep(2);
+            } else if (current === 2) {
+                const oSer = document.getElementById('ownerSeria').value.trim();
+                const oNum = document.getElementById('ownerNum').value.trim();
+                const oBirth = document.getElementById('ownerBirth').value.trim();
+                const oPhone = document.getElementById('ownerPhone').value.replace(/\D/g, '');
 
-      var box3 = document.createElement("div");
-      box3.className = "input-box";
-      box3.style.marginBottom = "0";
-      var sel = document.createElement("select");
-      for (var r = 0; r < relations.length; r++) {
-        var opt = document.createElement("option");
-        opt.value = relations[r]; opt.innerText = relations[r];
-        if (drv.relation === relations[r]) opt.selected = true;
-        sel.appendChild(opt);
-      }
-      sel.onchange = function() { drv.relation = this.value; };
-      box3.appendChild(sel);
-      div.appendChild(box3);
+                if (oSer.length < 2 || oNum.length < 7) {
+                    showError("Egasining pasport seriyasi va 7 xonali raqamini kiriting!");
+                    return;
+                }
+                if (oBirth.length < 10) {
+                    showError("Egasining tug'ilgan sanasini to'liq kiriting (masalan: 15.05.1990)!");
+                    return;
+                }
+                if (oPhone.length < 12) {
+                    showError("Telefon raqamini to'liq kiriting!");
+                    return;
+                }
+                goToStep(3);
+            } else if (current === 3) {
+                const sDate = document.getElementById('startDate').value.trim();
+                if (sDate.length < 10) {
+                    showError("Polis boshlanish sanasini to'liq kiriting!");
+                    return;
+                }
+                if (selectedTariff !== 'Cheklangan') {
+                    // Cheklanmagan (VIP) bo'lsa 4-qadamni o'tkazib yuboradi
+                    goToStep(5);
+                } else {
+                    goToStep(4);
+                }
+            } else if (current === 4) {
+                const cards = document.querySelectorAll('.driver-card');
+                for (let i = 0; i < cards.length; i++) {
+                    const s = cards[i].querySelector('.drv-seria').value.trim();
+                    const n = cards[i].querySelector('.drv-num').value.trim();
+                    const b = cards[i].querySelector('.drv-birth').value.trim();
+                    if (s.length < 2 || n.length < 7 || b.length < 10) {
+                        showError(`Haydovchi #${i + 1} ma'lumotlarini to'liq kiriting!`);
+                        return;
+                    }
+                }
+                goToStep(5);
+            }
+        }
 
-      container.appendChild(div);
-    });
-  }
+        function prevStep(current) {
+            if (current === 5 && selectedTariff !== 'Cheklangan') {
+                goToStep(3);
+            } else {
+                goToStep(current - 1);
+            }
+        }
 
-  document.getElementById("regionCode").addEventListener("input", updatePrice);
-  document.getElementById("carNum").addEventListener("input", updatePrice);
-  document.getElementById("durationSelect").addEventListener("change", updatePrice);
+        function submitOrder() {
+            const carFull = document.getElementById('carRegion').value.toUpperCase().trim() + " " + document.getElementById('carNumber').value.toUpperCase().trim();
+            const techFull = document.getElementById('techSeria').value.toUpperCase().trim() + " " + document.getElementById('techNum').value.trim();
+            const ownerPass = document.getElementById('ownerSeria').value.toUpperCase().trim() + " " + document.getElementById('ownerNum').value.trim();
+            const ownerBirth = document.getElementById('ownerBirth').value.trim();
+            const ownerPhone = document.getElementById('ownerPhone').value.trim();
+            const period = document.getElementById('polisPeriod').value;
+            const startDate = document.getElementById('startDate').value.trim();
 
-  document.getElementById("btnNext1").addEventListener("click", function() { goStep(2); });
-  document.getElementById("btnBack2").addEventListener("click", function() { goStep(1); });
-  document.getElementById("btnNext2").addEventListener("click", function() { goStep(3); });
-  document.getElementById("btnBack3").addEventListener("click", function() { goStep(2); });
-  document.getElementById("btnNext3").addEventListener("click", function() { goStep(4); });
-  document.getElementById("btnBack4").addEventListener("click", function() { goStep(3); });
-  document.getElementById("btnNext4").addEventListener("click", function() { goStep(5); });
-  document.getElementById("btnBack5").addEventListener("click", function() { goStep(selectedTariff === "Cheklanmagan" ? 3 : 4); });
+            let drivers = [];
+            if (selectedTariff === 'Cheklangan') {
+                document.querySelectorAll('.driver-card').forEach((card, idx) => {
+                    const s = card.querySelector('.drv-seria').value.toUpperCase().trim();
+                    const n = card.querySelector('.drv-num').value.trim();
+                    const b = card.querySelector('.drv-birth').value.trim();
+                    const r = card.querySelector('.drv-rel').value;
+                    drivers.push(`${idx + 1}. ${s} ${n} (${b}) — ${r}`);
+                });
+            }
 
-  document.getElementById("cardCheklangan").addEventListener("click", function() {
-    selectedTariff = "Cheklangan";
-    document.getElementById("cardCheklangan").classList.add("selected");
-    document.getElementById("cardVIP").classList.remove("selected");
-    updatePrice();
-  });
+            const payload = {
+                car_number: carFull,
+                tech_passport: techFull,
+                owner_passport: ownerPass,
+                owner_birth: ownerBirth,
+                phone: ownerPhone,
+                tariff: selectedTariff,
+                period: period,
+                start_date: startDate,
+                price: selectedPrice,
+                cashback: Math.round(selectedPrice * 0.25),
+                payment: selectedPayment,
+                drivers: drivers
+            };
 
-  document.getElementById("cardVIP").addEventListener("click", function() {
-    selectedTariff = "Cheklanmagan";
-    document.getElementById("cardVIP").classList.add("selected");
-    document.getElementById("cardCheklangan").classList.remove("selected");
-    updatePrice();
-  });
-
-  document.getElementById("payClick").addEventListener("click", function() {
-    selectedPayment = "CLICK";
-    document.getElementById("payClick").classList.add("selected");
-    document.getElementById("payPayme").classList.remove("selected");
-  });
-
-  document.getElementById("payPayme").addEventListener("click", function() {
-    selectedPayment = "PAYME";
-    document.getElementById("payPayme").classList.add("selected");
-    document.getElementById("payClick").classList.remove("selected");
-  });
-
-  document.getElementById("addDriverBtn").addEventListener("click", function() {
-    if (drivers.length < 5) {
-      drivers.push({ passSer: "", passNum: "", dob: "", relation: "Farzandi" });
-      renderDrivers();
-    }
-  });
-
-  document.getElementById("btnSubmit").addEventListener("click", function() {
-    showError(null);
-    for (var s = 1; s <= 4; s++) {
-      if (s === 4 && selectedTariff === "Cheklanmagan") continue;
-      var err = validateStep(s);
-      if (err) { goStep(s); showError(err); return; }
-    }
-    var res = calculateAmounts();
-    var reg = document.getElementById("regionCode").value.toUpperCase().trim();
-    var num = document.getElementById("carNum").value.toUpperCase().replace(/\s+/g, "");
-    var tSer = document.getElementById("techSer").value.toUpperCase().trim();
-    var tNum = document.getElementById("techNum").value.trim();
-    var pSer = document.getElementById("passSer").value.toUpperCase().trim();
-    var pNum = document.getElementById("passNum").value.trim();
-    var phone = "+998" + document.getElementById("phoneNum").value.replace(/\D/g, "");
-    var duration = document.getElementById("durationSelect").value;
-    var rawDate = document.getElementById("startDate").value;
-    var parts = rawDate.split("-");
-    var startDate = parts[2] + "." + parts[1] + "." + parts[0];
-
-    var formattedDrivers = [];
-    if (selectedTariff === "Cheklangan") {
-      for (var i = 0; i < drivers.length; i++) {
-        formattedDrivers.push({
-          passport: drivers[i].passSer + drivers[i].passNum,
-          dob: drivers[i].dob,
-          relation: drivers[i].relation
-        });
-      }
-    }
-
-    var payload = {
-      type: "osago_webapp",
-      car_number: reg + num,
-      tech_passport: tSer + tNum,
-      owner_passport: pSer + pNum,
-      phone: phone,
-      insurance_type: selectedTariff,
-      duration: duration,
-      start_date: startDate,
-      payment_method: selectedPayment,
-      amount: res.amount,
-      bonus: res.bonus,
-      drivers: formattedDrivers
-    };
-
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.sendData(JSON.stringify(payload));
-    } else {
-      alert("Ariza tayyor! Telegram ichidan oching.");
-    }
-  });
-
-  updatePrice();
-});
-</script>
+            if (tg) {
+                tg.sendData(JSON.stringify(payload));
+            } else {
+                alert("Ariza tayyor:\n" + JSON.stringify(payload, null, 2));
+            }
+        }
+    </script>
 </body>
 </html>
